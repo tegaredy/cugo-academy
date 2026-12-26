@@ -81,3 +81,16 @@ window.BANK_SOAL = {
     ]}
   ]
 };
+
+window.BANK_SOAL.UTBK.unshift({ nama: "Penalaran Induktif", menit: 10, soal: [
+  ["Pola: 5, 10, 20, 40, ...", ["80","60","70","100","120"], "Setiap suku dikali 2."],
+  ["Pola: 1, 4, 9, 16, 25, ...", ["36","30","34","40","49"], "Bilangan kuadrat: 6² = 36."],
+  ["Pola: 2, 3, 5, 8, 12, 17, ...", ["23","21","22","24","25"], "Selisihnya 1, 2, 3, 4, 5, lalu 6."],
+  ["Pola: 81, 27, 9, 3, ...", ["1","0","2","6","1/3"], "Setiap suku dibagi 3."],
+  ["Pola: 3, 4, 7, 11, 18, 29, ...", ["47","40","45","48","58"], "Jumlah dua suku sebelumnya."],
+  ["Pola huruf: A, C, F, J, O, ...", ["U","S","T","V","W"], "Loncatannya 2, 3, 4, 5, lalu 6."],
+  ["Pola: 1, 2, 4, 7, 11, 16, ...", ["22","20","21","23","32"], "Selisihnya 1, 2, 3, 4, 5, lalu 6."],
+  ["Dengan cahaya yang sama, tanaman yang disiram tumbuh segar dan yang tidak disiram layu. Simpulan paling tepat adalah...", ["Penyiraman berpengaruh pada kesegaran tanaman","Cahaya tidak diperlukan tanaman","Semua tanaman layu tanpa cahaya","Air adalah satu-satunya kebutuhan tanaman","Tanaman segar tidak perlu disiram lagi"], "Perbedaan perlakuannya hanya penyiraman."],
+  ["Selama sebulan, penjualan payung di sebuah toko selalu naik pada hari hujan. Simpulan paling tepat adalah...", ["Penjualan payung di toko itu cenderung naik saat hujan","Semua toko hanya menjual payung saat hujan","Payung menyebabkan hujan","Toko itu tutup saat cerah","Semua pembeli membawa pulang dua payung"], "Simpulan mengikuti pola yang diamati."],
+  ["Dari 50 siswa yang dipilih acak dari semua kelas, 45 sarapan sebelum sekolah. Simpulan paling tepat adalah...", ["Sebagian besar siswa sekolah itu kemungkinan sarapan","Semua siswa sekolah itu sarapan","Hanya 45 siswa di sekolah itu yang sarapan","Siswa sekolah lain pasti sarapan","Sarapan membuat siswa juara"], "Sampel acak mendukung generalisasi yang tidak mutlak."]
+].map(([t, o, p]) => ({ t, o, j: 0, p })) });
