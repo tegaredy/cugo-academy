@@ -79,6 +79,7 @@ ul{list-style:none}li{font-size:13px;padding:4px 0}
 
   let email = baca('cugo-sesi', null), riwayat = [], halaman = 'beranda';
   const kunci = () => 'cugo-riwayat:' + email;
+  const TAMU = 'tamu';
 
   /* ---------- LOGIN (akun disimpan di browser ini) ---------- */
   const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -96,6 +97,7 @@ ul{list-style:none}li{font-size:13px;padding:4px 0}
     const form = el('form', 'kartu', el('h2', '', daftarBaru ? 'Buat akun' : 'Masuk'), el('label', '', 'Email'), mail,
       el('label', '', 'Password (minimal 6 karakter)'), sandi, info, kirim,
       btn(daftarBaru ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar', 'btn putih', () => layarLogin(!daftarBaru)),
+      btn('Coba tanpa daftar', 'btn putih', () => { email = TAMU; tulis('cugo-sesi', TAMU); masuk(); }),             
       el('p', 'kecil', 'Akun tersimpan di browser perangkat ini. Jangan pakai password yang sama dengan akun pentingmu.'));
     form.onsubmit = async e => {
       e.preventDefault();
@@ -107,7 +109,8 @@ ul{list-style:none}li{font-size:13px;padding:4px 0}
           akun[m] = { garam, hash: await acakSandi(sandi.value, garam) };
           if (!tulis('cugo-akun', akun)) { info.textContent = 'Browser menolak menyimpan data.'; return; }
           const lama = baca('cugo-riwayat', null);
-          if (lama) { tulis('cugo-riwayat:' + m, lama); localStorage.removeItem('cugo-riwayat'); }
+          const gabung = [...baca('cugo-riwayat:' + TAMU, []), ...(lama || [])].sort((a, b) => b.waktu - a.waktu).slice(0, 50);
+          if (gabung.length && tulis('cugo-riwayat:' + m, gabung)) { localStorage.removeItem('cugo-riwayat'); localStorage.removeItem('cugo-riwayat:' + TAMU); }
         } else if (!akun[m] || akun[m].hash !== await acakSandi(sandi.value, akun[m].garam)) {
           info.textContent = 'Email atau password salah.'; return;
         }
@@ -226,6 +229,11 @@ ul{list-style:none}li{font-size:13px;padding:4px 0}
     m.append(el('div', 'kartu', el('h2', '', '👤 Profil'), el('p', '', email), el('p', 'kecil', riwayat.length + ' latihan tersimpan'),
       el('p', '', btn('Keluar', 'btn merah', () => { email = null; riwayat = []; tulis('cugo-sesi', null); halaman = 'beranda'; layarLogin(false); }))));
   }
+     if (email === TAMU) {
+      m.append(el('div', 'kartu', el('h2', '', '👤 Profil'), el('p', '', 'Mode tamu'), el('p', 'kecil', riwayat.length + ' latihan tersimpan di browser ini. Riwayatmu ikut pindah saat kamu daftar.'),
+        el('p', '', btn('Daftar / Masuk', 'btn', () => layarLogin(true)))));
+      return;
+     }
 
   /* ---------- MENGERJAKAN SOAL ---------- */
   let layer, timer;
@@ -280,8 +288,7 @@ ul{list-style:none}li{font-size:13px;padding:4px 0}
   }
 
   function masuk() { riwayat = baca(kunci(), []); halaman = 'beranda'; tampil(); }
-  if (email && baca('cugo-akun', {})[email]) masuk(); else layarLogin(false);
-})();
+  if (email && (email === TAMU || baca('cugo-akun', {})[email])) masuk(); else layarLogin(false);
 </script>
 </body>
 </html>
