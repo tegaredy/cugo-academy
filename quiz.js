@@ -12,6 +12,11 @@
   .q-opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:9px;color:var(--ink);font-size:14px}
   .q-opt.on{border-color:var(--blue);background:#edf1ff}
   .q-row{display:flex;justify-content:space-between;gap:10px}
+  .q-skor{font-size:44px;font-weight:900;letter-spacing:-1.5px;line-height:1.1}
+  .q-tengah{text-align:center}
+  .q-wrap{overflow-x:auto}
+  .q-tabel{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+  .q-tabel th,.q-tabel td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
   .q-ok{color:var(--green);font-weight:800}.q-no{color:#d24b4b;font-weight:800}`;
   document.head.appendChild(css);
 
@@ -61,20 +66,72 @@
     }
     function selesai() {
       clearInterval(timer);
-      const benar = soal.filter((s, i) => jawab[i] === s.j).length;
-      const box = layar('Hasil: ' + paket.nama, btn('Kembali', 'btn-primary', () => daftar(jalur)));
-      const nilai = el('div', 'q-card');
-      nilai.append(el('h1', '', Math.round(benar / soal.length * 100)), el('p', '', benar + ' benar dari ' + soal.length + ' soal'));
-      box.append(nilai);
-      soal.forEach((s, i) => {
-        const c = el('div', 'q-card'), ok = jawab[i] === s.j;
-        c.append(el('div', ok ? 'q-ok' : 'q-no', (i + 1) + '. ' + (ok ? 'Benar' : 'Salah')), el('div', 'q-text', s.t),
-          el('p', '', 'Jawabanmu: ' + (jawab[i] === null ? '(kosong)' : s.o[jawab[i]])), el('p', 'q-ok', 'Kunci: ' + s.o[s.j]), el('p', '', 'Pembahasan: ' + s.p));
-        box.append(c);
-      });
+      const hasil = {
+        waktu: Date.now(), jalur, paket: paket.nama, menit: paket.menit,
+        detail: soal.map((q, i) => ({ t: q.t, o: q.o, j: q.j, p: q.p, pilih: jawab[i] }))
+      };
+      riwayat.unshift(hasil); riwayat.splice(20);
+      try { localStorage.setItem(KUNCI, JSON.stringify(riwayat)); } catch (e) {}
+      beranda();
+      lihatHasil(hasil, () => daftar(jalur));
     }
     timer = setInterval(detak, 500); detak(); tampil();
   }
+
+  const KUNCI = 'cugo-riwayat';
+  let riwayat = [];
+  try { riwayat = JSON.parse(localStorage.getItem(KUNCI)) || []; } catch (e) {}
+
+  const jumlahBenar = h => h.detail.filter(d => d.pilih === d.j).length;
+  const skor = h => (jumlahBenar(h) / h.detail.length * 1000).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const tanggal = h => new Date(h.waktu).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  const pesan = h => { const n = jumlahBenar(h) / h.detail.length; return n >= .8 ? '🏆 Luar Biasa!' : n >= .5 ? '👍 Bagus, terus tingkatkan!' : '💪 Ayo coba lagi!'; };
+
+  function kartuSkor(h) {
+    const c = el('div', 'q-card q-tengah');
+    c.append(el('p', '', h.jalur + ' · ' + h.paket), el('p', 'stat-label', tanggal(h) + ' · ' + h.detail.length + ' soal · ' + h.menit + ' menit'),
+      el('p', 'stat-label', 'Skor Kamu'), el('div', 'q-skor', skor(h)), el('p', 'stat-label', 'dari 1000'),
+      el('p', '', jumlahBenar(h) + ' benar dari ' + h.detail.length), el('p', 'q-ok', pesan(h)));
+    return c;
+  }
+  function lihatHasil(h, kembali) {
+    const box = layar('Hasil: ' + h.paket, btn('Kembali', 'btn-primary', kembali));
+    box.append(kartuSkor(h));
+    h.detail.forEach((d, i) => {
+      const c = el('div', 'q-card'), ok = d.pilih === d.j;
+      c.append(el('div', ok ? 'q-ok' : 'q-no', (i + 1) + '. ' + (ok ? 'Benar' : 'Salah')), el('div', 'q-text', d.t),
+        el('p', '', 'Jawabanmu: ' + (d.pilih === null ? '(kosong)' : d.o[d.pilih])), el('p', 'q-ok', 'Kunci: ' + d.o[d.j]), el('p', '', 'Pembahasan: ' + d.p));
+      box.append(c);
+    });
+  }
+
+  // Hasil Terbaru dan Riwayat Latihan di halaman depan
+  function beranda() {
+    if (!riwayat.length) return;
+    let area = document.getElementById('hasil');
+    if (!area) {
+      area = el('section'); area.id = 'hasil'; area.style.marginTop = '24px';
+      const bawah = document.getElementById('aktivitas');
+      bawah.parentNode.insertBefore(area, bawah);
+    }
+    area.textContent = '';
+    const baru = el('div'), tabel = el('table', 'q-tabel'), wrap = el('div', 'q-wrap'), panel = el('div', 'panel');
+    baru.append(el('h3', '', '📊 Hasil Terbaru'), kartuSkor(riwayat[0]));
+    const kepala = tabel.insertRow();
+    ['Tanggal', 'Jenis Ujian', 'Soal', 'Skor', 'Aksi'].forEach(t => kepala.append(el('th', '', t)));
+    riwayat.forEach(h => {
+      const baris = tabel.insertRow();
+      [tanggal(h), h.jalur + ' · ' + h.paket, h.detail.length, skor(h)].forEach(t => baris.insertCell().textContent = t);
+      baris.insertCell().append(btn('Lihat Detail', 'btn-primary', () => lihatHasil(h, tutup)));
+    });
+    wrap.append(tabel); panel.append(el('h3', '', '🕘 Riwayat Latihan'), wrap);
+    area.append(baru, panel);
+    const progres = document.querySelectorAll('.stat-value')[2];
+    if (progres) progres.textContent = riwayat.length + ' latihan';
+    const jumlah = document.querySelector('.activity-score');
+    if (jumlah) jumlah.textContent = riwayat.length + ' aktivitas';
+  }
+  beranda();
 
   // Tombol UTBK/TKA sekarang membuka latihan (menggantikan notifikasi "segera hadir")
   document.addEventListener('click', e => {
