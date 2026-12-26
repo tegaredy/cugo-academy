@@ -249,8 +249,11 @@ ul{list-style:none}li{font-size:13px;padding:4px 0}
     const box = el('div', 'q-box', el('div', 'q-head', el('span', '', judul), kanan)); layer.append(box);
     return box;
   }
+   let pindah = 0, sedang = false;
+  document.addEventListener('visibilitychange', () => { if (sedang && document.hidden) pindah++; });
   function kerjakan(jalur, paket) {
-    const soal = paket.soal.map(s => ({ ...s, urut: acak(s.o.map((_, i) => i)) }));
+    pindah = 0; sedang = true;
+   const soal = paket.soal.map(s => ({ ...s, urut: acak(s.o.map((_, i) => i)) }));
     const jawab = Array(soal.length).fill(null), akhir = Date.now() + paket.menit * 60000, jam = el('span');
     let no = 0;
     const detak = () => { const s = Math.max(0, Math.ceil((akhir - Date.now()) / 1000)); jam.textContent = '⏱ ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) selesai(); };
@@ -268,7 +271,8 @@ ul{list-style:none}li{font-size:13px;padding:4px 0}
     }
     function selesai() {
       clearInterval(timer);
-      const h = { waktu: Date.now(), jalur, paket: paket.nama, menit: paket.menit, detail: soal.map((q, i) => ({ t: q.t, o: q.o, j: q.j, p: q.p, pilih: jawab[i] })) };
+      sedang = false;
+      const h = { pindah, waktu: Date.now(), jalur, paket: paket.nama, menit: paket.menit, detail: soal.map((q, i) => ({ t: q.t, o: q.o, j: q.j, p: q.p, pilih: jawab[i] })) };
       riwayat.unshift(h); riwayat.splice(50); tulis(kunci(), riwayat); tampil();
       hasil(h);
     }
@@ -276,6 +280,7 @@ ul{list-style:none}li{font-size:13px;padding:4px 0}
   }
   function hasil(h) {
     const box = layar('Hasil Latihan', btn('✕ Tutup', 'btn putih', tutup));
+       box.append(el('div', 'kartu', h.pindah ? '👀 Kamu keluar halaman ' + h.pindah + '× saat latihan.' : '✅ Fokus penuh, tidak keluar halaman!'));
     box.append(el('div', 'ungu', el('h3', '', '🏆 ' + h.jalur + ' · ' + h.paket), el('div', 'besar', format(nilai(h))), el('div', '', 'dari 1.000 · ' + benar(h) + ' benar dari ' + h.detail.length)),
       el('p', '', btn('Lihat Pembahasan ›', 'btn', () => pembahasan([h], () => hasil(h)))), el('br'), ...ringkasan());
   }
