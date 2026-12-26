@@ -225,15 +225,16 @@ ul{list-style:none}li{font-size:13px;padding:4px 0}
     m.append(el('h2', '', '📖 Ringkasan Materi'));
     Object.values(bank).flat().forEach(p => m.append(el('div', 'kartu', el('h3', '', p.nama), el('p', 'kecil', MATERI[p.nama] || 'Materi segera ditambahkan.'))));
   }
-  function profil(m) {
-    m.append(el('div', 'kartu', el('h2', '', '👤 Profil'), el('p', '', email), el('p', 'kecil', riwayat.length + ' latihan tersimpan'),
-      el('p', '', btn('Keluar', 'btn merah', () => { email = null; riwayat = []; tulis('cugo-sesi', null); halaman = 'beranda'; layarLogin(false); }))));
-  }
-     if (email === TAMU) {
+  
+       function profil(m) {
+    if (email === TAMU) {
       m.append(el('div', 'kartu', el('h2', '', '👤 Profil'), el('p', '', 'Mode tamu'), el('p', 'kecil', riwayat.length + ' latihan tersimpan di browser ini. Riwayatmu ikut pindah saat kamu daftar.'),
         el('p', '', btn('Daftar / Masuk', 'btn', () => layarLogin(true)))));
       return;
-     }
+    }
+    m.append(el('div', 'kartu', el('h2', '', '👤 Profil'), el('p', '', email), el('p', 'kecil', riwayat.length + ' latihan tersimpan'),
+      el('p', '', btn('Keluar', 'btn merah', () => { email = null; riwayat = []; tulis('cugo-sesi', null); halaman = 'beranda'; layarLogin(false); }))));
+       }
 
   /* ---------- MENGERJAKAN SOAL ---------- */
   let layer, timer;
@@ -289,6 +290,7 @@ ul{list-style:none}li{font-size:13px;padding:4px 0}
 
   function masuk() { riwayat = baca(kunci(), []); halaman = 'beranda'; tampil(); }
   if (email && (email === TAMU || baca('cugo-akun', {})[email])) masuk(); else layarLogin(false);
+ })();
 </script>
 </body>
 </html>
