@@ -15,9 +15,26 @@
   .q-skor{font-size:44px;font-weight:900;letter-spacing:-1.5px;line-height:1.1}
   .q-tengah{text-align:center}
   .q-wrap{overflow-x:auto}
-  .q-tabel{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+  .q-wrap th,.q-wrap td{padding:9px 4px}
+  .q-wrap .btn-primary{padding:8px 10px;font-size:11px}
+  .q-tabel{width:100%;border-collapse:collapse;font-size:12px}
   .q-tengah .q-tabel{white-space:normal}
   .q-tabel th,.q-tabel td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+  .h-hero{background:linear-gradient(120deg,#3b2fc0,#6a52e8);color:#fff;border-radius:18px;padding:20px;margin-bottom:14px;text-align:center}
+  .h-hero small{display:block;margin-top:8px;opacity:.85}.h-piala{font-size:36px}
+  .h-dua{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+  .h-besar{font-size:38px;font-weight:900;letter-spacing:-1.5px;color:#14135a}.h-sedang{font-size:28px;font-weight:900}
+  .h-hijau{background:#dcf7e6;color:#10793f;border-radius:14px;padding:14px;text-align:center}
+  .h-ungu{display:flex;gap:12px;align-items:center;background:#e3defc;border-radius:17px;padding:18px;margin-bottom:14px;font-size:13px}
+  .h-maskot{width:110px;flex:none}
+  .h-pil{display:inline-block;background:#4a35d1;color:#fff;border-radius:20px;padding:6px 14px;margin-top:8px;font-weight:800}
+  .h-grup{border-radius:9px;padding:8px 10px;margin-top:10px;font-weight:800}.h-g0{background:#dbe7ff;color:#163a9a}.h-g1{background:#eae4ff;color:#44289c}
+  .h-baris{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 10px}
+  .h-cincin{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;margin:auto}
+  .h-cincin>div{width:108px;height:108px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px}
+  .h-kuning{background:#ffefcc;border-radius:17px;padding:16px;margin-bottom:14px;font-size:13px}
+  .h-tombol{width:100%;border:0;border-radius:30px;background:#4a35d1;color:#fff;font-weight:800;padding:15px}
+  .h-judul{margin:14px 0 8px}
   .q-ok{color:var(--green);font-weight:800}.q-no{color:#d24b4b;font-weight:800}`;
   document.head.appendChild(css);
 
@@ -74,7 +91,7 @@
       riwayat.unshift(hasil); riwayat.splice(50);
       try { localStorage.setItem(KUNCI, JSON.stringify(riwayat)); } catch (e) {}
       beranda();
-      lihatHasil(hasil, () => daftar(jalur));
+      halamanHasil(hasil, () => daftar(jalur));
     }
     timer = setInterval(detak, 500); detak(); tampil();
   }
@@ -88,46 +105,76 @@
   const tanggal = h => new Date(h.waktu).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
   const pesan = h => { const n = jumlahBenar(h) / h.detail.length; return n >= .8 ? '🏆 Luar Biasa!' : n >= .5 ? '👍 Bagus, terus tingkatkan!' : '💪 Ayo coba lagi!'; };
 
-  function kartuSkor(h) {
-    const c = el('div', 'q-card q-tengah');
-    c.append(el('p', '', h.jalur + ' · ' + h.paket), el('p', 'stat-label', tanggal(h) + ' · ' + h.detail.length + ' soal · ' + h.menit + ' menit'),
-      el('p', 'stat-label', 'Skor Kamu'), el('div', 'q-skor', skor(h)), el('p', 'stat-label', 'dari 1000'),
-      el('p', '', jumlahBenar(h) + ' benar dari ' + h.detail.length), el('p', 'q-ok', pesan(h)));
-    return c;
-  }
-  function lihatHasil(h, kembali) {
-    const box = layar('Hasil: ' + h.paket, btn('Kembali', 'btn-primary', kembali));
-    box.append(kartuSkor(h));
-    const gabungan = kartuTotal(h.jalur);
-    if (gabungan) box.append(gabungan);
-    h.detail.forEach((d, i) => {
-      const c = el('div', 'q-card'), ok = d.pilih === d.j;
-      c.append(el('div', ok ? 'q-ok' : 'q-no', (i + 1) + '. ' + (ok ? 'Benar' : 'Salah')), el('div', 'q-text', d.t),
-        el('p', '', 'Jawabanmu: ' + (d.pilih === null ? '(kosong)' : d.o[d.pilih])), el('p', 'q-ok', 'Kunci: ' + d.o[d.j]), el('p', '', 'Pembahasan: ' + d.p));
-      box.append(c);
+  const format = n => n.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const nilai = h => jumlahBenar(h) / h.detail.length * 1000;
+  const rata = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const IKON = { 'Penalaran Umum': '🧠', 'Pengetahuan & Pemahaman Umum': '🌐', 'Pemahaman Bacaan & Menulis': '📖', 'Pengetahuan Kuantitatif': '🧮', 'Literasi Bahasa Indonesia': '📝', 'Literasi Bahasa Inggris': '🔤', 'Penalaran Matematika': '∑', 'Matematika': '📐', 'Bahasa Indonesia': '📝', 'Bahasa Inggris': '🔤' };
+
+  // Nilai TERAKHIR tiap subtes/mapel
+  function rekap() {
+    return Object.keys(bank).map(jalur => {
+      const bagian = bank[jalur].map(p => ({ nama: p.nama, h: riwayat.find(r => r.jalur === jalur && r.paket === p.nama) }));
+      const sudah = bagian.filter(b => b.h).map(b => b.h);
+      return { jalur, bagian, sudah, rata: rata(sudah.map(nilai)) };
     });
   }
+  function pembahasan(daftarHasil, kembali) {
+    const box = layar('Pembahasan', btn('Kembali', 'btn-primary', kembali));
+    daftarHasil.forEach(h => {
+      box.append(el('h3', 'h-judul', h.jalur + ' · ' + h.paket));
+      h.detail.forEach((d, i) => {
+        const c = el('div', 'q-card'), ok = d.pilih === d.j;
+        c.append(el('div', ok ? 'q-ok' : 'q-no', (i + 1) + '. ' + (ok ? 'Benar' : 'Salah')), el('div', 'q-text', d.t),
+          el('p', '', 'Jawabanmu: ' + (d.pilih === null ? '(kosong)' : d.o[d.pilih])), el('p', 'q-ok', 'Kunci: ' + d.o[d.j]), el('p', '', 'Pembahasan: ' + d.p));
+        box.append(c);
+      });
+    });
+  }
+  function halamanHasil(h, kembali) {
+    const data = rekap(), semua = data.flatMap(d => d.sudah);
+    const total = rata(semua.map(nilai)), jumlahBagian = data.reduce((a, d) => a + d.bagian.length, 0);
+    const box = layar('Cugo Academy', btn('✕ Tutup', 'btn-primary', kembali));
+    const kartu = (cls, ...isi) => { const c = el('div', cls); c.append(...isi); box.append(c); return c; };
 
-  // Skor gabungan: nilai TERAKHIR tiap subtes/mapel yang sudah dikerjakan
-  function kartuTotal(jalur) {
-    const semua = bank[jalur];
-    const baris = semua.map(p => ({ nama: p.nama, h: riwayat.find(r => r.jalur === jalur && r.paket === p.nama) }));
-    const sudah = baris.filter(b => b.h);
-    if (!sudah.length) return null;
-    const total = sudah.reduce((a, b) => a + jumlahBenar(b.h) / b.h.detail.length * 1000, 0);
-    const format = n => n.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const c = el('div', 'q-card q-tengah'), tabel = el('table', 'q-tabel');
-    c.append(el('p', '', 'Skor Gabungan ' + jalur), el('div', 'q-skor', format(total / sudah.length)),
-      el('p', 'stat-label', 'rata-rata dari 1000'),
-      el('p', '', 'Total poin: ' + format(total) + ' dari ' + (sudah.length * 1000).toLocaleString('id-ID')),
-      el('p', sudah.length === semua.length ? 'q-ok' : 'stat-label',
-        sudah.length + ' dari ' + semua.length + ' bagian selesai' + (sudah.length === semua.length ? ' ✓' : ' (skor sementara)')));
-    baris.forEach(b => { const r = tabel.insertRow(); r.insertCell().textContent = b.nama; r.insertCell().textContent = b.h ? skor(b.h) : 'Belum'; });
-    c.append(tabel);
-    return c;
+    kartu('h-hero', el('div', 'h-piala', '🏆'), el('h2', '', 'Hasil Latihan'), el('p', '', h.jalur + ' · ' + h.paket),
+      el('small', '', '📅 ' + new Date(h.waktu).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' }) + '  ·  🕘 ' + h.menit + ' menit'));
+
+    const kiri = el('div'), kanan = el('div', 'h-hijau');
+    kiri.append(el('b', '', 'Skor Total'), el('div', 'h-besar', format(total)), el('small', 'stat-label', '/ 1.000'));
+    kanan.append(el('b', '', 'Progres'), el('div', 'h-sedang', semua.length + '/' + jumlahBagian), el('small', '', 'bagian selesai'));
+    kartu('q-card h-dua', kiri, kanan);
+
+    const semangat = el('div'), maskot = el('img', 'h-maskot');
+    maskot.alt = 'Maskot Cugo'; maskot.onerror = () => maskot.remove(); maskot.src = 'maskot.png';
+    semangat.append(el('h3', '', total >= 700 ? 'Mantap, Sobat Cugo!' : total >= 400 ? 'Bagus, Sobat Cugo!' : 'Ayo, Sobat Cugo!'),
+      el('p', '', total >= 700 ? 'Skor kamu sudah sangat baik. Pertahankan!' : 'Pelajari pembahasannya, lalu coba lagi.'), el('span', 'h-pil', 'Semangat terus! 💪'));
+    kartu('h-ungu', maskot, semangat);
+
+    const rincian = kartu('q-card', el('h3', '', '📊 Rincian Nilai'));
+    data.forEach((d, n) => {
+      rincian.append(el('div', 'h-grup h-g' + n, d.jalur));
+      d.bagian.forEach(b => { const r = el('div', 'h-baris'); r.append(el('span', '', (IKON[b.nama] || '•') + '  ' + b.nama), el('b', '', b.h ? format(nilai(b.h)) : '—')); rincian.append(r); });
+      const t = el('div', 'h-baris h-grup h-g' + n); t.append(el('span', '', 'Rata-rata ' + d.jalur), el('b', '', d.rata === null ? '—' : format(d.rata))); rincian.append(t);
+    });
+
+    const cincin = el('div', 'h-cincin'), tengah = el('div'), legenda = el('div', 'h-legenda');
+    cincin.style.background = 'conic-gradient(#2f6bf0 ' + total / 10 + '%, #dfe6fb 0)';
+    tengah.append(el('b', '', format(total)), el('small', 'stat-label', 'Skor Total')); cincin.append(tengah);
+    data.forEach(d => { const r = el('div', 'h-baris'); r.append(el('span', '', '● ' + d.jalur), el('b', '', d.rata === null ? '—' : format(d.rata))); legenda.append(r); });
+    const grafik = el('div', 'h-dua'); grafik.append(cincin, legenda);
+    kartu('q-card', el('h3', '', '📈 Grafik Performa'), grafik);
+
+    const urut = semua.slice().sort((a, b) => nilai(b) - nilai(a));
+    const lemah = urut[urut.length - 1];
+    kartu('h-kuning', el('b', '', '💡 Analisis Hasil'), el('p', '', urut.length < 2
+      ? 'Kerjakan lebih banyak bagian agar kekuatan dan kelemahanmu terlihat.'
+      : nilai(urut[0]) === nilai(lemah) ? 'Nilaimu merata di semua bagian yang sudah dikerjakan.'
+      : 'Terkuat: ' + urut[0].paket + ' (' + urut[0].jalur + '). Perlu latihan: ' + lemah.paket + ' (' + lemah.jalur + ').'));
+
+    kartu('h-aksi', btn('Lihat Pembahasan Lengkap  ›', 'h-tombol', () => pembahasan(semua, () => halamanHasil(h, kembali))));
   }
 
-  // Hasil Terbaru dan Riwayat Latihan di halaman depan
+  // Ringkasan dan riwayat di halaman depan
   function beranda() {
     if (!riwayat.length) return;
     let area = document.getElementById('hasil');
@@ -137,18 +184,18 @@
       bawah.parentNode.insertBefore(area, bawah);
     }
     area.textContent = '';
-    const baru = el('div'), tabel = el('table', 'q-tabel'), wrap = el('div', 'q-wrap'), panel = el('div', 'panel');
-    baru.append(el('h3', '', '📊 Hasil Terbaru'), kartuSkor(riwayat[0]));
-    const kepala = tabel.insertRow();
-    ['Tanggal', 'Jenis Ujian', 'Soal', 'Skor', 'Aksi'].forEach(t => kepala.append(el('th', '', t)));
+    const ringkas = el('div', 'h-hero'), tabel = el('table', 'q-tabel'), wrap = el('div', 'q-wrap'), panel = el('div', 'panel');
+    ringkas.append(el('h2', '', '🏆 ' + format(rata(rekap().flatMap(d => d.sudah).map(nilai))) + ' / 1.000'), el('p', '', 'Skor total kamu saat ini'),
+      btn('Lihat Hasil Lengkap  ›', 'btn-white', () => halamanHasil(riwayat[0], tutup)));
+    ringkas.style.marginBottom = '14px';
     riwayat.forEach(h => {
-      const baris = tabel.insertRow();
-      [tanggal(h), h.jalur + ' · ' + h.paket, h.detail.length, skor(h)].forEach(t => baris.insertCell().textContent = t);
-      baris.insertCell().append(btn('Lihat Detail', 'btn-primary', () => lihatHasil(h, tutup)));
+      const baris = tabel.insertRow(), info = baris.insertCell();
+      info.append(el('div', '', h.jalur + ' · ' + h.paket), el('div', 'stat-label', tanggal(h) + ' · ' + h.detail.length + ' soal'));
+      baris.insertCell().textContent = skor(h);
+      baris.insertCell().append(btn('Detail', 'btn-primary', () => pembahasan([h], tutup)));
     });
     wrap.append(tabel); panel.append(el('h3', '', '🕘 Riwayat Latihan'), wrap);
-    Object.keys(bank).forEach(j => { const k = kartuTotal(j); if (k) area.append(k); });
-    area.append(baru, panel);
+    area.append(ringkas, panel);
     const progres = document.querySelectorAll('.stat-value')[2];
     if (progres) progres.textContent = riwayat.length + ' latihan';
     const jumlah = document.querySelector('.activity-score');
