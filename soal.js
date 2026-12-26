@@ -351,5 +351,11 @@ We must arrive ... 7 a.m.|at|on|in|of|from|"At" for clock time.
 "Congratulations!" is used to...|praise an achievement|apologize|refuse|complain|ask for help|Expression of congratulation.
 The cake ... by my mother yesterday.|was baked|is baking|baked has|bake|has bake|Passive past.`)]);
 })();
-
+window.BANK_SOAL.UTBK.push({ nama: "Latihan HOTS", menit: 10, soal: [
+  { t: "Ani, Beni, dan Caca ditanya siapa yang memecahkan vas. Pelakunya satu orang, dan tepat satu pernyataan benar.\nAni: \"Beni pelakunya.\"\nBeni: \"Bukan saya.\"\nCaca: \"Bukan saya.\"\nPelakunya adalah...", o: ["Ani","Beni","Caca","Ani atau Beni","Tidak dapat ditentukan"], j: 2, p: "Jika Caca pelakunya, hanya pernyataan Beni yang benar. Jika Ani atau Beni pelakunya, ada dua pernyataan benar." },
+  { t: "Harga suatu barang naik 25%. Agar kembali ke harga semula, harga baru harus diturunkan...", o: ["15%","20%","25%","30%","75%"], j: 1, p: "Misal harga 100, naik menjadi 125. Turun 25 dari 125 = 20%." },
+  { t: "Rata-rata nilai 30 siswa adalah 72. Rata-rata siswa perempuan 75 dan laki-laki 70. Banyak siswa perempuan adalah...", o: ["10","12","15","18","20"], j: 1, p: "75p + 70(30 - p) = 30 × 72, sehingga 5p = 60 dan p = 12." },
+  { t: "Ali menyelesaikan suatu pekerjaan dalam 12 hari, Budi dalam 18 hari. Mereka bekerja bersama 4 hari, lalu Ali berhenti. Budi menyelesaikan sisanya dalam...", o: ["6 hari","7 hari","8 hari","9 hari","10 hari"], j: 2, p: "Bersama 4 hari = 4 × (1/12 + 1/18) = 5/9. Sisa 4/9, dikerjakan Budi 4/9 × 18 = 8 hari." },
+  { t: "Angka satuan dari 7^2026 adalah...", o: ["1","3","5","7","9"], j: 4, p: "Angka satuan pangkat 7 berulang: 7, 9, 3, 1. Sisa 2026 dibagi 4 adalah 2, jadi angka satuannya 9." }
+]});
 
