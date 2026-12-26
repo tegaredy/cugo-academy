@@ -94,3 +94,165 @@ window.BANK_SOAL.UTBK.unshift({ nama: "Penalaran Induktif", menit: 10, soal: [
   ["Selama sebulan, penjualan payung di sebuah toko selalu naik pada hari hujan. Simpulan paling tepat adalah...", ["Penjualan payung di toko itu cenderung naik saat hujan","Semua toko hanya menjual payung saat hujan","Payung menyebabkan hujan","Toko itu tutup saat cerah","Semua pembeli membawa pulang dua payung"], "Simpulan mengikuti pola yang diamati."],
   ["Dari 50 siswa yang dipilih acak dari semua kelas, 45 sarapan sebelum sekolah. Simpulan paling tepat adalah...", ["Sebagian besar siswa sekolah itu kemungkinan sarapan","Semua siswa sekolah itu sarapan","Hanya 45 siswa di sekolah itu yang sarapan","Siswa sekolah lain pasti sarapan","Sarapan membuat siswa juara"], "Sampel acak mendukung generalisasi yang tidak mutlak."]
 ].map(([t, o, p]) => ({ t, o, j: 0, p })) });
+
+window.BANK_SOAL.UTBK.splice(1, 0, { nama: "Penalaran Deduktif", menit: 10, soal: [
+  ["Semua atlet rajin berlatih. Rina adalah atlet. Simpulannya...", ["Rina rajin berlatih","Rina bukan atlet","Semua yang rajin berlatih adalah atlet","Rina mungkin malas","Rina selalu juara"], "Rina termasuk atlet, jadi sifat atlet berlaku baginya."],
+  ["Jika Sinta belajar, ia lulus. Sinta tidak lulus. Simpulannya...", ["Sinta tidak belajar","Sinta belajar","Sinta akan lulus","Sinta sakit","Tidak dapat disimpulkan"], "Modus tollens: akibat tidak terjadi, maka sebabnya tidak terjadi."],
+  ["Jika hujan, jalan licin. Jika jalan licin, kendaraan melambat. Simpulannya...", ["Jika hujan, kendaraan melambat","Jika kendaraan melambat, pasti hujan","Jika tidak hujan, kendaraan cepat","Jalan selalu licin","Jika jalan licin, pasti hujan"], "Silogisme: hujan → licin → melambat."],
+  ["Andi berangkat naik bus atau sepeda. Hari ini ia tidak naik bus. Simpulannya...", ["Andi naik sepeda","Andi berjalan kaki","Andi tidak berangkat","Andi naik bus","Andi naik motor"], "Dari dua pilihan, satu gugur sehingga yang lain berlaku."],
+  ["Semua ikan bernapas dengan insang. Paus tidak bernapas dengan insang. Simpulannya...", ["Paus bukan ikan","Paus adalah ikan","Semua ikan adalah paus","Paus tidak bernapas","Sebagian ikan adalah paus"], "Yang tidak memiliki ciri wajib ikan pasti bukan ikan."],
+  ["Semua anggota OSIS disiplin. Sebagian siswa kelas 12 anggota OSIS. Simpulannya...", ["Sebagian siswa kelas 12 disiplin","Semua siswa kelas 12 disiplin","Semua yang disiplin anggota OSIS","Tidak ada siswa kelas 12 yang disiplin","Semua anggota OSIS kelas 12"], "Siswa kelas 12 yang anggota OSIS pasti disiplin."],
+  ["Tidak ada reptil yang berbulu. Semua ular adalah reptil. Simpulannya...", ["Tidak ada ular yang berbulu","Sebagian ular berbulu","Semua reptil adalah ular","Semua yang tidak berbulu adalah ular","Ular bukan reptil"], "Ular termasuk reptil, jadi tidak berbulu."],
+  ["Ingkaran dari \"Semua siswa hadir\" adalah...", ["Ada siswa yang tidak hadir","Semua siswa tidak hadir","Tidak ada siswa","Ada siswa yang hadir","Semua yang hadir adalah siswa"], "Ingkaran 'semua' adalah 'ada yang tidak'."],
+  ["Ali lebih tinggi dari Budi. Budi lebih tinggi dari Citra. Dodi lebih tinggi dari Ali. Siapa paling pendek?", ["Citra","Ali","Budi","Dodi","Tidak dapat ditentukan"], "Urutannya Dodi, Ali, Budi, Citra."],
+  ["Pernyataan yang setara dengan \"Jika lampu mati, ruangan gelap\" adalah...", ["Jika ruangan tidak gelap, lampu tidak mati","Jika ruangan gelap, lampu mati","Jika lampu tidak mati, ruangan tidak gelap","Lampu mati dan ruangan terang","Jika ruangan gelap, lampu menyala"], "Kontraposisi setara dengan pernyataan awal."]
+].map(([t, o, p]) => ({ t, o, j: 0, p })) });
+
+;(() => {
+const U = window.BANK_SOAL.UTBK;
+// format baris: soal | jawaban benar | 4 pengecoh | pembahasan
+const q = (teks, bacaan) => teks.trim().split('\n').map(b => { const [t, ...r] = b.split('|'); return { t: bacaan ? bacaan + '\n\n' + t : t, o: r.slice(0, 5), j: 0, p: r[5] }; });
+const isi = (nama, menit, soal) => { let k = U.find(x => x.nama === nama); if (!k) { k = { nama, soal: [] }; U.splice(2, 0, k); } k.menit = menit; k.soal.push(...soal); };
+const lama = U.findIndex(x => x.nama === 'Penalaran Umum'); if (lama > -1) U.splice(lama, 1);
+
+isi('Penalaran Kuantitatif', 10, q(`
+Jika 3 pensil Rp6.000, harga 7 pensil adalah...|Rp14.000|Rp12.000|Rp13.000|Rp16.000|Rp21.000|Satu pensil Rp2.000.
+Pola: 7, 14, 21, 28, ...|35|32|34|36|42|Kelipatan 7.
+Jika a = 2b dan b = 6, nilai a + b adalah...|18|12|16|20|24|a = 12, b = 6.
+Perbandingan pria dan wanita 2 : 3 dari 30 orang. Banyak wanita...|18|12|15|20|21|3/5 × 30 = 18.
+Bilangan yang habis dibagi 3 dan 4 adalah...|36|18|28|32|40|36 kelipatan 12.
+Jika x > 5, yang pasti benar adalah...|x + 2 > 7|x > 7|x < 10|2x > 12|x = 6|Tambahkan 2 pada kedua ruas.
+Sebuah angka dikali 4 lalu dikurangi 3 menjadi 25. Angkanya...|7|5|6|8|9|4x = 28.
+Rata-rata 6, 8, dan 10 adalah...|8|7|9|10|12|24 ÷ 3.
+Uang Rp50.000 dibelanjakan 40%. Sisanya...|Rp30.000|Rp20.000|Rp25.000|Rp35.000|Rp40.000|Sisa 60%.
+Jika p bilangan genap, yang pasti ganjil adalah...|p + 3|p + 2|2p|p²|3p|Genap ditambah ganjil.`));
+
+isi('Pengetahuan & Pemahaman Umum', 15, q(`
+Sinonim "konkret" adalah...|nyata|abstrak|semu|rumit|samar|Konkret berarti berwujud.
+Sinonim "efisien" adalah...|berdaya guna|boros|lambat|mewah|sulit|Hemat tenaga dan biaya.
+Antonim "statis" adalah...|dinamis|diam|tetap|stabil|kaku|Statis berarti tidak bergerak.
+Antonim "mayoritas" adalah...|minoritas|prioritas|otoritas|sebagian|massa|Jumlah terkecil.
+Sinonim "kolaborasi" adalah...|kerja sama|persaingan|perbedaan|pemisahan|pertikaian|Bekerja bersama.
+Antonim "eksplisit" adalah...|implisit|jelas|tegas|lugas|terang|Implisit berarti tersirat.
+Sinonim "relevan" adalah...|berkaitan|bertentangan|berlebihan|terpisah|usang|Ada hubungannya.
+Antonim "surplus" adalah...|defisit|laba|lebih|bonus|untung|Surplus berarti berlebih.
+Makna "me-kan" pada "memanaskan air" adalah...|membuat jadi panas|merasa panas|terkena panas|mirip panas|mencari panas|Membuat jadi.
+Kata bermakna "tidak sengaja" adalah...|terinjak|diinjak|menginjak|injakan|penginjak|Awalan ter-.
+Ungkapan "buah tangan" berarti...|oleh-oleh|hasil kebun|pukulan|tulisan|bantuan|Bawaan dari bepergian.
+Sinonim "prediksi" adalah...|perkiraan|kepastian|kenangan|laporan|bukti|Ramalan atau dugaan.
+Antonim "konsumtif" adalah...|produktif|boros|pasif|royal|impulsif|Menghasilkan, bukan memakai.
+Kata "ambigu" berarti...|bermakna ganda|sangat jelas|tidak penting|sangat singkat|tidak baku|Lebih dari satu tafsir.
+Sinonim "esensial" adalah...|pokok|tambahan|sepele|sementara|pilihan|Mendasar.`));
+
+isi('Pemahaman Bacaan & Menulis', 25, q(`
+Penulisan baku yang tepat...|jadwal|jadual|jadwel|jadawal|jad'wal|KBBI: jadwal.
+Penulisan baku yang tepat...|izin|ijin|idzin|izn|ijhin|KBBI: izin.
+Penulisan baku yang tepat...|kualitas|kwalitas|kwalitet|qualitas|kualiti|KBBI: kualitas.
+Penulisan baku yang tepat...|nasihat|nasehat|nashihat|nasihad|nasehad|KBBI: nasihat.
+Kalimat yang efektif...|Kami membahas rencana itu.|Kami membahas tentang rencana itu.|Kami membahas mengenai tentang rencana itu.|Rencana itu kami membahasnya.|Kami ada membahas rencana itu.|"Membahas" tidak perlu "tentang".
+Kalimat yang efektif...|Ia datang agar dapat membantu.|Ia datang agar supaya membantu.|Ia datang demi untuk membantu.|Ia datang guna untuk membantu.|Ia datang supaya untuk membantu.|Hindari konjungsi ganda.
+Penulisan "di" yang benar...|Surat ditulis di kamar.|Surat di tulis dikamar.|Surat ditulis dikamar.|Surat di tulis di kamar.|Surat di-tulis di-kamar.|Awalan digabung, kata depan dipisah.
+"Dia sakit, ... tetap masuk sekolah."|tetapi|sehingga|karena|maka|sebab|Pertentangan.
+"... hujan reda, kami berangkat."|Setelah|Meskipun|Padahal|Sedangkan|Atau|Urutan waktu.
+Huruf kapital yang tepat...|Kami berlibur ke Danau Toba.|Kami berlibur ke danau Toba.|Kami Berlibur ke Danau Toba.|kami berlibur ke Danau toba.|Kami berlibur Ke Danau Toba.|Nama geografis berkapital.
+Penulisan gabungan kata yang tepat...|tanggung jawab|tanggungjawab|tanggung-jawab|Tanggung Jawab|tang gung jawab|Ditulis terpisah.
+Penulisan yang tepat...|antarkota|antar kota|antar-kota|antar Kota|Antar-Kota|"Antar" bentuk terikat.
+Tanda baca yang tepat...|Ibu membeli apel, jeruk, dan pir.|Ibu membeli apel jeruk dan pir.|Ibu membeli, apel, jeruk dan pir.|Ibu membeli apel; jeruk; dan, pir.|Ibu membeli: apel, jeruk, dan, pir.|Koma dalam perincian.
+Kalimat dengan subjek jelas...|Peserta wajib membawa kartu.|Bagi peserta wajib membawa kartu.|Kepada peserta wajib membawa kartu.|Untuk peserta wajib membawa kartu.|Dalam peserta wajib membawa kartu.|Subjek tidak diawali kata depan.
+"Ia menabung ... dapat membeli buku."|agar|walaupun|tetapi|sedangkan|ketika|Menyatakan tujuan.`));
+
+isi('Pengetahuan Kuantitatif', 20, q(`
+Jika 5x − 7 = 18, maka x =|5|3|4|6|7|5x = 25.
+Nilai 3² + 4³ adalah...|73|25|43|64|91|9 + 64.
+FPB 24 dan 36 adalah...|12|4|6|18|72|Faktor bersama terbesar.
+KPK 6 dan 8 adalah...|24|12|16|36|48|Kelipatan bersama terkecil.
+Nilai √144 + √25 adalah...|17|13|15|19|169|12 + 5.
+0,25 + 3/4 =|1|0,5|0,75|1,25|2|0,25 + 0,75.
+Luas segitiga alas 10, tinggi 8 adalah...|40|18|36|80|90|½ × 10 × 8.
+Volume kubus rusuk 5 adalah...|125|25|75|100|150|5³.
+Jika f(x) = x² − 1, f(4) =|15|7|9|16|17|16 − 1.
+Jika x + y = 10 dan x − y = 4, x =|7|3|5|6|8|2x = 14.
+Peluang muncul angka genap pada satu dadu...|1/2|1/6|1/3|2/3|5/6|Tiga dari enam.
+Median 3, 9, 4, 7, 5 adalah...|5|4|6|7|9|Urut: 3,4,5,7,9.
+Sudut ketiga segitiga bersudut 50° dan 60°...|70°|60°|80°|90°|110°|180 − 110.
+(−3) × (−4) + (−5) =|7|−17|−7|17|12|12 − 5.
+Keliling lingkaran berjari-jari 7 (π = 22/7)...|44|22|49|88|154|2 × 22/7 × 7.`));
+
+const b1 = 'Bacaan 1: "Terumbu karang menjadi tempat hidup dan berlindung banyak ikan. Saat suhu laut naik terlalu lama, karang dapat mengeluarkan alga yang hidup di jaringannya sehingga tampak memutih. Karang yang memutih belum tentu mati, tetapi menjadi lemah. Ia dapat pulih jika suhu segera normal."';
+const b2 = 'Bacaan 2: "Tidur membantu otak memperkuat ingatan. Siswa yang begadang menjelang ujian mungkin membaca lebih banyak halaman, tetapi sering sulit berkonsentrasi. Karena itu, belajar bertahap disertai tidur cukup lebih disarankan."';
+const b3 = 'Bacaan 3: "Sebuah pasar tradisional mulai menerima pembayaran digital. Pedagang tidak lagi repot mencari uang kembalian. Namun, sebagian pedagang lanjut usia belum terbiasa, sehingga pengelola mengadakan pendampingan."';
+const b4 = 'Bacaan 4: "Hutan mangrove meredam gelombang dan mengurangi pengikisan pantai. Akarnya juga menjadi tempat ikan kecil tumbuh. Menanam mangrove perlu disertai perawatan karena banyak bibit mati jika lokasinya tidak sesuai."';
+const b5 = 'Bacaan 5: "Koperasi sekolah mencatat penjualan setiap hari. Dari catatan itu, pengurus tahu air minum paling laris saat ada pelajaran olahraga. Stok pun ditambah pada hari tersebut."';
+isi('Literasi Bahasa Indonesia', 42.5, [
+...q(`
+Gagasan utama bacaan...|Kenaikan suhu laut dapat melemahkan karang|Semua karang sudah mati|Ikan merusak karang|Alga selalu berbahaya|Suhu laut tidak berpengaruh|Inti bacaan tentang pemutihan.
+Penyebab karang tampak memutih...|Alga keluar dari jaringannya|Ikan memakan warnanya|Air menjadi tawar|Karang bertambah tua|Cahaya hilang|Disebut pada kalimat kedua.
+Karang yang memutih...|masih mungkin pulih|pasti mati|makin kuat|berubah jadi ikan|tidak terpengaruh|Belum tentu mati.
+Syarat pemulihan karang...|suhu segera normal|alga dibuang|ikan dipindahkan|suhu terus naik|karang dipotong|Kalimat terakhir.
+Makna "berlindung" adalah...|mencari tempat aman|berpindah jauh|mencari makan|berkembang cepat|bersaing|Sesuai konteks.`, b1),
+...q(`
+Fungsi tidur menurut bacaan...|memperkuat ingatan|menambah halaman bacaan|menggantikan belajar|mengurangi ingatan|menghapus ujian|Kalimat pertama.
+Dampak begadang yang disebut...|sulit berkonsentrasi|pasti tidak lulus|makin cepat paham|lupa jadwal|sakit parah|Disebut "sering".
+Saran penulis...|belajar bertahap dan tidur cukup|belajar semalam suntuk|tidur sepanjang hari|tidak perlu membaca|belajar saat ujian|Kalimat terakhir.
+Kata "karena itu" menunjukkan...|simpulan|pertentangan|contoh|waktu|pilihan|Menarik simpulan.
+Judul yang tepat...|Pentingnya Tidur untuk Belajar|Cara Cepat Membaca|Bahaya Ujian|Sejarah Tidur|Jadwal Sekolah|Mencakup isi.`, b2),
+...q(`
+Manfaat pembayaran digital bagi pedagang...|tidak repot mencari kembalian|harga naik|pembeli berkurang|pasar tutup|modal gratis|Kalimat kedua.
+Kendala yang muncul...|sebagian pedagang lanjut usia belum terbiasa|tidak ada pembeli|listrik padam|uang tunai dilarang|pengelola menolak|Kalimat ketiga.
+Tindakan pengelola...|mengadakan pendampingan|menghentikan program|mengganti pedagang|menaikkan sewa|menutup kios|Solusi kendala.
+Simpulan yang tepat...|Perubahan memberi manfaat tetapi perlu pendampingan|Semua pedagang menolak|Uang tunai sudah hilang|Digital selalu merugikan|Lansia tidak boleh berdagang|Gabungan isi.
+"Namun" pada bacaan menyatakan...|pertentangan|sebab|tujuan|urutan|penambahan|Mengontraskan manfaat dan kendala.`, b3),
+...q(`
+Manfaat mangrove terhadap pantai...|mengurangi pengikisan|menaikkan gelombang|membuat air tawar|mengusir ikan|memperluas jalan|Kalimat pertama.
+Bagi ikan kecil, akar mangrove menjadi...|tempat tumbuh|ancaman|sumber racun|penghalang hidup|jalur kapal|Kalimat kedua.
+Penyebab bibit banyak mati...|lokasi tidak sesuai|terlalu banyak ikan|gelombang hilang|akarnya kuat|terlalu dirawat|Kalimat terakhir.
+Pernyataan yang sesuai...|Penanaman perlu diikuti perawatan|Menanam saja sudah cukup|Mangrove tidak berguna|Semua lokasi cocok|Bibit tidak bisa mati|Disebut langsung.
+Makna "meredam" adalah...|mengurangi kekuatan|menambah|memindahkan|membentuk|mengukur|Sesuai konteks gelombang.`, b4),
+...q(`
+Kegiatan koperasi setiap hari...|mencatat penjualan|menambah semua stok|mengadakan olahraga|menaikkan harga|menutup kas seminggu|Kalimat pertama.
+Barang paling laris saat olahraga...|air minum|buku|pensil|seragam|roti|Kalimat kedua.
+Keputusan pengurus didasarkan pada...|catatan penjualan|tebakan|permintaan guru saja|cuaca|harga pasar|Berbasis data.
+Tindakan pengurus...|menambah stok air pada hari olahraga|menghentikan penjualan|menambah stok buku|menurunkan harga|menghapus catatan|Kalimat terakhir.
+Pelajaran dari bacaan...|data membantu mengambil keputusan|olahraga merugikan|stok tidak perlu diatur|catatan hanya formalitas|koperasi tidak untung|Simpulan umum.`, b5)]);
+
+const e1 = 'Text 1: "Maya started a small garden behind her house last year. At first, many plants died because she watered them too much. She read about soil and began watering only when it felt dry. Now she grows tomatoes and shares them with her neighbors."';
+const e2 = 'Text 2: "The city museum will offer free entry for students every first Sunday of the month. Students must show a valid card at the gate. Guided tours are limited to thirty people, so early registration is advised."';
+const e3 = 'Text 3: "Many people use their phones just before sleeping. Bright screens and endless content can keep the mind alert. Experts often suggest putting devices away a while before bed to make falling asleep easier."';
+isi('Literasi Bahasa Inggris', 20, [
+...q(`
+Why did many plants die at first?|She watered them too much|She never watered them|Insects ate them|The weather was cold|She planted them indoors|Second sentence.
+What did Maya do to improve?|Read about soil|Bought new plants only|Stopped gardening|Asked neighbors to water|Moved house|She read about soil.
+When does she water now?|When the soil feels dry|Every hour|Only on Sundays|When it rains|Never|Third sentence.
+What does Maya share?|Tomatoes|Soil|Books|Water|Seeds|Last sentence.
+The text mainly shows that...|learning from mistakes helps|gardening is impossible|neighbors dislike tomatoes|water is useless|reading wastes time|Her results improved.`, e1),
+...q(`
+When is entry free for students?|Every first Sunday of the month|Every Sunday|Every Monday|Once a year|On weekdays|First sentence.
+What must students show?|A valid card|A ticket receipt|A parent letter|A uniform|A photo album|Second sentence.
+How many can join a guided tour?|Thirty|Thirteen|Twenty|Fifty|Unlimited|Third sentence.
+"Advised" is closest in meaning to...|recommended|forbidden|cancelled|ignored|punished|Advise = recommend.
+The text is mainly...|an announcement|a fairy tale|a recipe|a complaint|a biography|It informs the public.`, e2),
+...q(`
+What is the text about?|Phone use before sleep|Buying new phones|Morning exercise|School rules|Screen repairs|Main topic.
+What can bright screens do?|Keep the mind alert|Cure tiredness|Improve eyesight|Charge the body|Stop all dreams|Second sentence.
+What do experts suggest?|Put devices away before bed|Use phones longer|Sleep with screens on|Increase brightness|Skip sleep|Third sentence.
+"Alert" is closest in meaning to...|awake|sleepy|bored|hungry|calm|Alert = awake and attentive.
+"Endless" means...|seeming to have no limit|very short|expensive|silent|broken|Without end.`, e3)]);
+
+isi('Penalaran Matematika', 42.5, q(`
+Baju Rp80.000 didiskon 25%. Harga bayar...|Rp60.000|Rp55.000|Rp65.000|Rp70.000|Rp75.000|75% × 80.000.
+Peta berskala 1 : 100.000. Jarak 4 cm berarti...|4 km|0,4 km|40 km|400 km|1 km|400.000 cm.
+Tabungan awal Rp100.000, tiap minggu Rp20.000. Setelah 8 minggu...|Rp260.000|Rp160.000|Rp240.000|Rp280.000|Rp960.000|100.000 + 160.000.
+Tangki 200 liter diisi 8 liter per menit. Penuh dalam...|25 menit|20 menit|24 menit|30 menit|40 menit|200 ÷ 8.
+Kue untuk 4 orang butuh 200 g tepung. Untuk 10 orang...|500 g|400 g|450 g|600 g|800 g|50 g per orang.
+Ojek: Rp5.000 ditambah Rp2.500/km. Biaya 6 km...|Rp20.000|Rp15.000|Rp17.500|Rp22.500|Rp45.000|5.000 + 15.000.
+Lantai 6 m × 4 m dipasangi ubin 50 cm × 50 cm. Banyak ubin...|96|24|48|100|120|24 m² ÷ 0,25 m².
+Modal Rp40.000, dijual Rp50.000. Persentase untung...|25%|20%|10%|40%|50%|10.000 ÷ 40.000.
+Nilai 4 ujian: 70, 80, 90, x. Rata-rata 82. x =|88|82|84|86|92|328 − 240.
+Kereta menempuh 240 km dalam 3 jam. Kecepatannya...|80 km/jam|60 km/jam|72 km/jam|90 km/jam|120 km/jam|240 ÷ 3.
+Pukul 07.45 ditambah 2 jam 35 menit...|10.20|09.80|10.10|10.30|10.35|07.45 + 02.35.
+3 keran mengisi kolam 8 jam. Dengan 4 keran...|6 jam|5 jam|7 jam|9 jam|11 jam|3 × 8 ÷ 4.
+Simpanan Rp1.000.000 berbunga tunggal 6% per tahun. Setelah 2 tahun...|Rp1.120.000|Rp1.060.000|Rp1.123.600|Rp1.200.000|Rp1.012.000|Bunga 2 × 60.000.
+Dari 40 siswa, 25 suka futsal, 20 suka basket, 10 suka keduanya. Tidak suka keduanya...|5|0|10|15|20|40 − 35.
+Antrean melayani 1 orang tiap 3 menit. Untuk 15 orang perlu...|45 menit|18 menit|30 menit|50 menit|60 menit|15 × 3.`));
+})();
+
