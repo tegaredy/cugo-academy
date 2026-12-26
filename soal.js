@@ -256,3 +256,100 @@ Dari 40 siswa, 25 suka futsal, 20 suka basket, 10 suka keduanya. Tidak suka kedu
 Antrean melayani 1 orang tiap 3 menit. Untuk 15 orang perlu...|45 menit|18 menit|30 menit|50 menit|60 menit|15 × 3.`));
 })();
 
+;(() => {
+const T = window.BANK_SOAL.TKA;
+// format baris: soal | jawaban benar | 4 pengecoh | pembahasan
+const q = (teks, bacaan) => teks.trim().split('\n').map(b => { const [t, ...r] = b.split('|'); return { t: bacaan ? bacaan + '\n\n' + t : t, o: r.slice(0, 5), j: 0, p: r[5] }; });
+const isi = (nama, soal) => { const k = T.find(x => x.nama === nama); k.menit = 75; k.soal.push(...soal); };
+
+isi('Matematika', q(`
+Nilai x dari 3x + 4 = 19 adalah...|5|3|4|6|7|3x = 15.
+Bentuk sederhana 2³ × 2⁴ adalah...|2⁷|2¹²|4⁷|4¹²|2|Pangkat dijumlahkan.
+Nilai log 100 (basis 10) adalah...|2|1|10|50|100|10² = 100.
+Jumlah akar x² − 7x + 10 = 0 adalah...|7|−7|10|3|−10|−b/a = 7.
+Jika f(x) = 3x + 2, invers f(x) =|(x − 2)/3|(x + 2)/3|3x − 2|(x − 3)/2|x/3 + 2|y = 3x + 2.
+Suku ke-5 barisan geometri 2, 6, 18, ... adalah...|162|54|108|216|486|2 × 3⁴.
+Jumlah 10 suku pertama 1, 2, 3, ... adalah...|55|45|50|60|100|10 × 11 / 2.
+Penyelesaian 2x − 3 > 7 adalah...|x > 5|x < 5|x > 2|x > 10|x < 2|2x > 10.
+Jika x + y = 8 dan 2x − y = 7, nilai y =|3|2|4|5|6|x = 5.
+Titik puncak y = x² − 4x + 3 adalah...|(2, −1)|(2, 1)|(−2, −1)|(4, 3)|(1, 0)|x = 2.
+Luas lingkaran berjari-jari 14 (π = 22/7)...|616|88|154|308|1232|22/7 × 196.
+Volume tabung r = 7, t = 10 (π = 22/7)...|1540|440|154|770|3080|154 × 10.
+Jarak titik (0, 0) ke (6, 8) adalah...|10|7|12|14|100|√100.
+Nilai sin 30° adalah...|1/2|0|1|√3/2|√2/2|Sudut istimewa.
+Persegi panjang keliling 30, panjang 9. Lebarnya...|6|12|21|3|7|15 − 9.
+Modus data 2, 3, 3, 5, 7, 3, 5 adalah...|3|2|5|7|4|Muncul tiga kali.
+Peluang jumlah dua dadu sama dengan 7...|1/6|1/12|7/36|1/36|1/7|6 dari 36.
+Banyak susunan 3 buku berbeda dalam satu baris...|6|3|9|12|27|3!.
+Gradien garis 2x + y = 5 adalah...|−2|2|5|1/2|−5|y = −2x + 5.`));
+
+const b1 = 'Teks 1: "Banyak sekolah mulai membuat bank sampah. Siswa menyetor botol dan kertas yang sudah dipilah, lalu nilainya dicatat sebagai tabungan. Selain mengurangi sampah, kegiatan ini melatih siswa bertanggung jawab."';
+const b2 = 'Teks 2: "Membaca berita perlu disertai pemeriksaan sumber. Judul yang menghebohkan sering dibuat agar orang segera menyebarkannya. Pembaca yang cermat membandingkan informasi dengan sumber tepercaya sebelum membagikannya."';
+const b3 = 'Teks 3: "Sore itu hujan belum juga reda. Raka menatap sepeda tua peninggalan kakeknya. Rantainya berkarat, tetapi ia tersenyum, lalu mengambil kain lap dan sebotol minyak."';
+const b4 = 'Teks 4: "Air putih penting bagi tubuh. Kekurangan cairan dapat membuat orang lemas dan sulit berkonsentrasi. Karena itu, siswa dianjurkan membawa botol minum ke sekolah."';
+isi('Bahasa Indonesia', [
+...q(`
+Gagasan utama teks...|Bank sampah bermanfaat bagi lingkungan dan karakter siswa|Siswa dilarang membawa botol|Kertas tidak bisa dipilah|Tabungan hanya berupa uang jajan|Sekolah menghasilkan banyak limbah cair|Mencakup dua manfaat.
+Yang disetor siswa...|botol dan kertas terpilah|sisa makanan|baterai bekas|pakaian|daun kering|Kalimat kedua.
+Nilai setoran dicatat sebagai...|tabungan|utang|nilai rapor|denda|hadiah undian|Disebut di teks.
+Makna "dipilah"...|dipisahkan menurut jenis|dibakar|dijual|dicuci|ditimbun|Sesuai konteks.
+Frasa "selain" menyatakan...|penambahan|pertentangan|sebab|syarat|waktu|Menambah manfaat.
+Sikap yang dilatih...|bertanggung jawab|berani bersaing|hidup boros|pandai berpidato|suka bermain|Kalimat terakhir.`, b1),
+...q(`
+Ide pokok teks...|Periksa sumber sebelum membagikan berita|Semua berita palsu|Judul tidak penting|Berita harus segera disebar|Membaca berita membuang waktu|Inti teks.
+Tujuan judul menghebohkan...|agar segera disebarkan|agar mudah diperiksa|agar tidak dibaca|agar pembaca tenang|agar sumber jelas|Kalimat kedua.
+Ciri pembaca cermat...|membandingkan dengan sumber tepercaya|hanya membaca judul|langsung membagikan|percaya pada semua pesan|menghindari membaca|Kalimat terakhir.
+Jenis teks tersebut...|persuasi|puisi|dongeng|anekdot|biografi|Mengajak pembaca.
+Antonim "cermat"...|ceroboh|teliti|saksama|hati-hati|jeli|Ceroboh = tidak teliti.`, b2),
+...q(`
+Latar suasana awal cerita...|sore yang hujan|pagi yang cerah|malam berbintang|siang terik|fajar berkabut|Kalimat pertama.
+Sepeda itu peninggalan...|kakek Raka|ayah Raka|teman Raka|guru Raka|paman Raka|Disebut di teks.
+Kemungkinan tindakan Raka selanjutnya...|membersihkan dan merawat sepeda|membuang sepeda|menjual kain lap|tidur|membeli payung|Ia mengambil lap dan minyak.
+Sifat Raka yang tergambar...|menghargai kenangan|pemarah|boros|penakut|sombong|Merawat peninggalan.
+Sudut pandang cerita...|orang ketiga|orang pertama tunggal|orang pertama jamak|orang kedua|campuran|Memakai nama dan "ia".`, b3),
+...q(`
+Akibat kekurangan cairan...|lemas dan sulit berkonsentrasi|cepat tinggi|mudah hafal|tidak perlu makan|tidur nyenyak|Kalimat kedua.
+Anjuran dalam teks...|membawa botol minum|membeli minuman manis|minum hanya saat malam|tidak minum di kelas|berolahraga terus|Kalimat terakhir.
+Konjungsi "karena itu" menunjukkan...|akibat atau simpulan|pertentangan|pilihan|perbandingan|syarat|Menarik simpulan.`, b4),
+...q(`
+Penulisan baku yang tepat...|aktivitas|aktifitas|aktipitas|aktivitaz|aktifiti|KBBI: aktivitas.
+Kalimat efektif...|Kita harus menjaga kebersihan.|Kita semua harus wajib menjaga kebersihan.|Menjaga kebersihan adalah merupakan tugas kita.|Demi untuk bersih kita menjaga.|Bagi kita harus menjaga kebersihan.|Tidak boros kata.
+Majas "Suaranya menggelegar membelah langit"...|hiperbola|litotes|ironi|metonimia|eufemisme|Melebih-lebihkan.
+Kalimat imperatif...|Tutuplah pintu itu!|Pintu itu tertutup.|Apakah pintu ditutup?|Pintunya indah sekali.|Ia menutup pintu.|Berisi perintah.
+Sinonim "gigih"...|ulet|malas|ragu|lemah|lambat|Tidak mudah menyerah.`)]);
+
+const e1 = 'Text 1: "Dani wanted to join the school debate team, but he was afraid of speaking in public. His teacher suggested practicing in front of a mirror, then with two friends. After a month, he delivered his first speech confidently."';
+const e2 = 'Text 2: "Bees do more than make honey. As they move from flower to flower, they carry pollen that helps plants produce fruit and seeds. Protecting bees therefore also protects part of our food supply."';
+const e3 = 'Text 3: "Dear members, the science club meeting will move from Tuesday to Thursday this week because the lab is being cleaned. Please bring your project notes. Regards, Sinta."';
+isi('Bahasa Inggris', [
+...q(`
+What was Dani afraid of?|Speaking in public|Joining friends|Looking at mirrors|His teacher|Writing essays|First sentence.
+Who gave him advice?|His teacher|His father|His classmate|A debater|His sister|Second sentence.
+Where did he practice first?|In front of a mirror|On stage|In the library|With the team|At home with parents|Second sentence.
+How did he deliver his first speech?|Confidently|Nervously|Quietly|Lazily|Angrily|Last sentence.
+The text shows that...|practice builds confidence|mirrors are magical|debate is useless|friends cause fear|speeches are avoided|Main idea.`, e1),
+...q(`
+What do bees carry between flowers?|Pollen|Water|Seeds|Leaves|Soil|Second sentence.
+Plants are helped to produce...|fruit and seeds|honey|roots only|soil|wax|Second sentence.
+The main idea is that bees...|are important to our food supply|only make honey|damage plants|live in labs|dislike flowers|Main idea.
+"Therefore" shows...|a conclusion|a contrast|a time|a choice|an example|Cause and effect.
+"Protecting" is closest to...|keeping safe|harming|selling|counting|ignoring|Protect = keep safe.`, e2),
+...q(`
+The meeting is moved to...|Thursday|Tuesday|Monday|Friday|Sunday|From Tuesday to Thursday.
+Why is it moved?|The lab is being cleaned|Sinta is sick|It is a holiday|Members are busy|Notes are lost|Because clause.
+What should members bring?|Project notes|Lab coats|Food|Money|Chairs|Third sentence.
+The text is a...|short notice|poem|recipe|news report|story|It informs members.`, e3),
+...q(`
+He ... football every Sunday.|plays|play|playing|is play|played yesterday|Simple present.
+They ... dinner when I arrived.|were having|are having|have|has had|will have|Past continuous.
+If I had money, I ... a laptop.|would buy|will buy|buy|bought|am buying|Second conditional.
+She is the girl ... won the contest.|who|which|whom is|whose|where|Relative pronoun for people.
+There aren't ... chairs here.|many|much|a little|an|a|Countable plural.
+Antonym of "difficult"...|easy|hard|complex|tough|heavy|Opposite meaning.
+"I have finished my homework." The tense is...|present perfect|simple past|past perfect|future|present continuous|have + V3.
+We must arrive ... 7 a.m.|at|on|in|of|from|"At" for clock time.
+"Congratulations!" is used to...|praise an achievement|apologize|refuse|complain|ask for help|Expression of congratulation.
+The cake ... by my mother yesterday.|was baked|is baking|baked has|bake|has bake|Passive past.`)]);
+})();
+
+
