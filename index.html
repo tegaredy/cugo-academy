@@ -7,31 +7,21 @@
 <title>Cugo Academy — Latihan UTBK & TKA</title>
 <style>
 :root{--u:#4a35d1;--tua:#14135a;--muda:#eeebff;--abu:#6f7396;--garis:#e7e5f6;--hijau:#10793f;--merah:#c93c3c}
-:root{--u:#4a35d1;--tua:#14135a;--muda:#eeebff;--abu:#6f7396;--garis:#e7e5f6}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f7f6ff;color:var(--tua);line-height:1.5}
-body{font-family:system-ui,sans-serif;background:#f7f6ff;color:var(--tua);line-height:1.5}
 button,input{font:inherit}button{cursor:pointer}
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--garis);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px}
 .logo i{font-style:normal;background:var(--u);color:#fff;border-radius:11px;width:36px;height:36px;display:grid;place-items:center}
 nav{display:flex;gap:4px}
 nav button{border:0;background:none;color:var(--abu);border-radius:12px;padding:8px 14px;font-weight:700;font-size:13px}
-header{background:#fff;border-bottom:1px solid var(--garis);padding:12px 16px;font-weight:900}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fff;border-top:1px solid var(--garis);display:flex;justify-content:space-around;padding:8px 4px}
-nav button{border:0;background:none;color:var(--abu);border-radius:12px;padding:8px 6px;font-size:11px;font-weight:700}
 nav button.on{background:var(--muda);color:var(--u)}
 main{max-width:980px;margin:0 auto;padding:18px 16px 100px}
 h1{font-size:clamp(28px,6vw,42px);line-height:1.15;letter-spacing:-1px}h1 em{font-style:normal;color:var(--u)}
 h2{font-size:21px;margin-bottom:10px}h3{font-size:15px;margin-bottom:6px}
-main,.kotak{max-width:680px;margin:0 auto;padding:16px 16px 100px}
-h1{font-size:28px;line-height:1.2}h2{font-size:20px;margin:6px 0 10px}h3{font-size:15px}
 .kecil{font-size:12px;color:var(--abu)}
 .kartu{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 28px #3b2fc012}
 .btn{border:0;background:var(--u);color:#fff;border-radius:14px;padding:11px 18px;font-weight:800;font-size:13px}
-.kartu{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:16px;margin-bottom:12px}
-.baris{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.btn{border:0;background:var(--u);color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;font-size:13px}
 .btn.putih{background:#fff;color:var(--u);border:1px solid var(--garis)}
 .btn.merah{background:#fff0f0;color:var(--merah)}
 .baris{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -70,14 +60,6 @@ ul{list-style:none}li{font-size:13px;padding:4px 0}
  header{backdrop-filter:none}
 }
  .kartu.baris{flex-wrap:nowrap}.kartu.baris>div{flex:1;min-width:0}.kartu.baris>.btn{flex:none}
-.btn:disabled{opacity:.4}
-input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px;margin:5px 0 12px}
-.salah,.no{color:#c93c3c;font-weight:700}.ok{color:#10793f;font-weight:700}
-.lapis{position:fixed;inset:0;z-index:50;background:#f7f6ff;overflow:auto}
-.teks{white-space:pre-line;margin:8px 0 12px}
-.opsi{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--garis);border-radius:12px;padding:12px;margin-bottom:8px;color:var(--tua)}
-.opsi.on{border-color:var(--u);background:var(--muda)}
-.besar{font-size:40px;font-weight:900;color:var(--u)}
 </style>
 </head>
 <body>
@@ -88,50 +70,23 @@ input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px
   const app = document.getElementById('app');
   const bank = window.BANK_SOAL;
   if (!bank) { app.textContent = 'File soal.js tidak ditemukan. Upload soal.js di folder yang sama.'; return; }
-  const app = document.getElementById('app'), bank = window.BANK_SOAL;
-  if (!bank) { app.textContent = 'File soal.js tidak ditemukan.'; return; }
-  /* ===== STRUKTUR UJIAN: [nama, jumlah soal, menit] ===== */
-  const STRUKTUR = {
-    UTBK: [['Penalaran Induktif',10,10],['Penalaran Deduktif',10,10],['Penalaran Kuantitatif',10,10],['Pengetahuan & Pemahaman Umum',20,15],['Pemahaman Bacaan & Menulis',20,25],['Pengetahuan Kuantitatif',20,20],['Literasi Ilmu Pengetahuan',30,42.5],['Literasi Bahasa Inggris',20,20],['Penalaran Matematika',20,42.5]],
-    TKA: [['Bahasa Indonesia',30,75],['Bahasa Inggris',30,75],['Matematika',25,75]],
-    PILIHAN: ['Matematika Lanjutan','Fisika','Kimia','Biologi','Ekonomi','Sosiologi'].map(n => [n,25,60])
-  };
-  /* ===== SOAL TAMBAHAN. j berupa daftar = pilihan ganda kompleks. tk: mudah/sedang/sulit ===== */
-  const S = (t, o, j, p, tk) => ({ t, o, j, p, tk });
-  const ambil = (jalur, nama) => (bank[jalur] || []).filter(p => p.nama === nama).flatMap(p => p.soal);
-  const pu = ambil('UTBK', 'Penalaran Umum');
-  const TAMBAH = {
-    'Penalaran Induktif': [pu[2], pu[4], S('Selama dua minggu, setiap kali Dina tidur lewat tengah malam, ia terlambat bangun. Simpulan yang paling tepat adalah...', ['Dina selalu terlambat','Tidur larut cenderung membuat Dina terlambat bangun','Semua orang yang tidur larut terlambat','Dina tidak pernah bangun pagi','Bangun terlambat membuat Dina tidur larut'], 1, 'Simpulan induktif hanya berlaku sebatas pola yang diamati, yaitu pada Dina.')],
-    'Penalaran Deduktif': [pu[0], pu[1], pu[3]],
-    'Penalaran Kuantitatif': [S('Dalam kelas berisi 40 siswa, 60% perempuan. Banyak siswa laki-laki adalah...', ['14','16','18','24','26'], 1, 'Laki-laki 40% × 40 = 16.','mudah'), S('Harga 3 buku Rp24.000. Harga 5 buku yang sama adalah...', ['Rp32.000','Rp36.000','Rp40.000','Rp45.000','Rp48.000'], 2, 'Satu buku Rp8.000, lima buku Rp40.000.','mudah'), S('Jika x bilangan ganjil, yang pasti genap adalah...', ['x + 2','2x + 1','x + 1','x²','3x'], 2, 'Ganjil ditambah 1 selalu genap.')],
-    'Literasi Ilmu Pengetahuan': ambil('UTBK', 'Literasi Bahasa Indonesia'),
-    'Matematika': [S('Pilih SEMUA penyelesaian dari x² = 9.', ['-3','0','3','9'], [0,2], '(-3)² = 9 dan 3² = 9.')],
-    'Bahasa Indonesia': [S('Pilih SEMUA kalimat yang berupa fakta.', ['Satu minggu terdiri atas tujuh hari.','Hujan membuat suasana paling indah.','Indonesia berada di Asia Tenggara.','Menurut saya, teh lebih enak.'], [0,2], 'Fakta dapat diuji kebenarannya.')],
-    'Bahasa Inggris': [S('Choose ALL grammatically correct sentences.', ['She has lived here since 2020.','She have two cats.','The window was broken yesterday.','He go to school every day.'], [0,2], '"She has" and "he goes" are required for third person singular.')]
-  };
-  const paket = (jalur, [nama, target, menit]) => {
-    const j = jalur === 'UTBK' ? 'UTBK' : 'TKA';
-    return { jalur: j, nama, target, menit, soal: [...ambil(j, nama), ...(TAMBAH[nama] || [])].filter(Boolean) };
-  };
 
   const el = (tag, cls, ...isi) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...isi.filter(x => x != null)); return e; };
   const btn = (teks, cls, fn) => { const b = el('button', cls, teks); b.type = 'button'; b.onclick = fn; return b; };
   const baca = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const tulis = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   const maskot = () => { const i = el('img'); i.alt = 'Maskot Cugo'; i.onerror = () => i.remove(); i.src = 'maskot.png'; return i; };
+
   let email = baca('cugo-sesi', null), riwayat = [], halaman = 'beranda';
   const kunci = () => 'cugo-riwayat:' + email;
-  let email = baca('cugo-sesi', null), riwayat = [], pilihan = [], halaman = 'latihan', layer, timer;
 
   /* ---------- LOGIN (akun disimpan di browser ini) ---------- */
-  /* ===== LOGIN (tersimpan di browser ini) ===== */
   const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
   async function acakSandi(sandi, garam) {
     const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(sandi), 'PBKDF2', false, ['deriveBits']);
     return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(garam), iterations: 100000 }, k, 256));
   }
   function layarLogin(daftarBaru) {
-  function login(baru) {
     app.textContent = '';
     const mail = el('input'), sandi = el('input'), info = el('div', 'salah');
     mail.type = 'email'; mail.required = true; mail.autocomplete = 'email'; mail.id = 'email';
@@ -142,18 +97,12 @@ input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px
       el('label', '', 'Password (minimal 6 karakter)'), sandi, info, kirim,
       btn(daftarBaru ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar', 'btn putih', () => layarLogin(!daftarBaru)),
       el('p', 'kecil', 'Akun tersimpan di browser perangkat ini. Jangan pakai password yang sama dengan akun pentingmu.'));
-    mail.type = 'email'; mail.required = true; sandi.type = 'password'; sandi.required = true; sandi.minLength = 6;
-    const form = el('form', 'kartu', el('h2', '', baru ? 'Buat akun' : 'Masuk'), 'Email', mail, 'Password (minimal 6 karakter)', sandi, info,
-      el('button', 'btn', baru ? 'Daftar' : 'Masuk'), ' ', btn(baru ? 'Sudah punya akun' : 'Buat akun', 'btn putih', () => login(!baru)),
-      el('p', 'kecil', 'Akun tersimpan di perangkat ini.'));
     form.onsubmit = async e => {
       e.preventDefault();
       const m = mail.value.trim().toLowerCase(), akun = baca('cugo-akun', {});
       try {
         if (daftarBaru) {
           if (akun[m]) { info.textContent = 'Email sudah terdaftar di perangkat ini.'; return; }
-        if (baru) {
-          if (akun[m]) { info.textContent = 'Email sudah terdaftar.'; return; }
           const garam = hex(crypto.getRandomValues(new Uint8Array(16)));
           akun[m] = { garam, hash: await acakSandi(sandi.value, garam) };
           if (!tulis('cugo-akun', akun)) { info.textContent = 'Browser menolak menyimpan data.'; return; }
@@ -162,12 +111,10 @@ input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px
         } else if (!akun[m] || akun[m].hash !== await acakSandi(sandi.value, akun[m].garam)) {
           info.textContent = 'Email atau password salah.'; return;
         }
-        } else if (!akun[m] || akun[m].hash !== await acakSandi(sandi.value, akun[m].garam)) { info.textContent = 'Email atau password salah.'; return; }
       } catch (err) { info.textContent = 'Login hanya berjalan di alamat https.'; return; }
       email = m; tulis('cugo-sesi', m); masuk();
     };
     app.append(el('div', 'masuk', el('div', 'logo', el('i', '', 'C'), 'Cugo Academy'), form));
-    app.append(el('main', '', el('h1', '', 'Cugo Academy'), form));
   }
 
   /* ---------- HITUNG NILAI ---------- */
@@ -181,19 +128,10 @@ input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px
     const sudah = bagian.filter(b => b.h).map(b => b.h);
     return { jalur, bagian, sudah, rata: rata(sudah.map(nilai)) };
   });
-  /* ===== SKOR (estimasi). UTBK 200-1000, TKA 200-800 ===== */
-  const BOBOT = { mudah: 1, sedang: 2, sulit: 3 };
-  const sama = d => Array.isArray(d.j) ? Array.isArray(d.pilih) && d.pilih.length === d.j.length && d.j.every(x => d.pilih.includes(x)) : d.pilih === d.j;
-  const nilai = h => { let a = 0, b = 0; h.detail.forEach(d => { const w = BOBOT[d.tk] || 2; b += w; if (sama(d)) a += w; }); return 200 + (h.jalur === 'UTBK' ? 800 : 600) * a / b; };
-  const kategori = n => n >= 725 ? 'Istimewa' : n >= 600 ? 'Baik' : n >= 450 ? 'Memadai' : 'Kurang';
-  const angka = n => n.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const label = h => angka(nilai(h)) + (h.jalur === 'TKA' ? ' · ' + kategori(nilai(h)) : '');
-  const terakhir = p => riwayat.find(h => h.jalur === p.jalur && h.paket === p.nama);
 
   /* ---------- HALAMAN ---------- */
   const MENU = [['beranda', '🏠 Beranda'], ['latihan', '📊 Latihan'], ['rekap', '🏆 Rekap Nilai'], ['materi', '📖 Materi'], ['profil', '👤 Profil']];
   function buka(h) { halaman = h; tampil(); window.scrollTo(0, 0); }
-  /* ===== HALAMAN ===== */
   function tampil() {
     app.textContent = '';
     const nav = el('nav');
@@ -201,11 +139,8 @@ input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px
     const main = el('main');
     app.append(el('header', '', el('div', 'logo', el('i', '', 'C'), 'Cugo Academy'), nav, el('span', 'kecil', '🔥 ' + riwayat.length)), main);
     ({ beranda, latihan, rekap: halRekap, materi, profil })[halaman](main);
-    const nav = el('nav'), m = el('main');
-    [['latihan','📊 Latihan'],['rekap','🏆 Nilai'],['profil','👤 Profil']].forEach(([id, t]) => nav.append(btn(t, id === halaman ? 'on' : '', () => { halaman = id; tampil(); window.scrollTo(0, 0); })));
-    app.append(el('header', '', 'Cugo Academy'), m, nav);
-    ({ latihan, rekap, profil })[halaman](m);
   }
+
   function beranda(m) {
     const semua = Object.values(bank).flat();
     const judul = el('h1', '', 'Latih Diri, Raih Mimpi Bersama ', el('em', '', 'Cugo Academy!'));
@@ -224,16 +159,129 @@ input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px
     ['Soal latihan UTBK & TKA', 'Pembahasan di setiap soal', 'Analisis bagian terkuat dan terlemah', 'Bisa dibuka kapan saja'].forEach(t => ul.append(el('li', '', '✅ ' + t)));
     const kenapa = el('div', 'kartu', el('h3', '', 'Kenapa Memilih Cugo Academy?'), ul); kenapa.id = 'kenapa';
     m.append(angka, grid, el('div', 'ungu', el('h2', '', '👑 Ikuti Tryout Sekarang!'), el('p', '', 'Ukur kemampuanmu dan temukan bagian yang perlu dilatih.'), btn('Mulai Tryout ›', 'btn putih', () => buka('latihan'))), kenapa);
-  function kartu(p, m) {
-    const n = Math.min(p.soal.length, p.target), mulai = btn(n ? 'Mulai' : 'Menyusul', 'btn', () => kerjakan(p));
-    mulai.disabled = !n;
-    m.append(el('div', 'kartu baris', el('div', '', el('h3', '', p.nama), el('div', 'kecil', n + ' dari ' + p.target + ' soal tersedia · penuh ' + String(p.menit).replace('.', ',') + ' menit')), mulai));
   }
+
   function latihan(m) {
     Object.keys(bank).forEach(jalur => {
       m.append(el('h2', '', 'Latihan ' + jalur));
       bank[jalur].forEach(p => m.append(el('div', 'kartu baris',
         el('div', '', el('h3', '', p.nama), el('div', 'kecil', p.soal.length + ' soal · ' + p.menit + ' menit')),
         btn('Mulai', 'btn', () => kerjakan(jalur, p)))));
-    m.append(el('h1', '', 'Latihan UTBK & TKA'));
-    Object.entries({ UTBK: 'UTBK', TKA: 'TKA wajib' }).forEach(([k, t]) => { m.append(el('h2', '', t)); STRUKTUR[k].forEach(s => kartu(paket(k, 
+    });
+  }
+
+  function rincian() {
+    const kotak = el('div', 'kartu', el('h3', '', 'Rincian Nilai'));
+    rekap().forEach(d => {
+      kotak.append(el('div', 'grup', d.jalur));
+      d.bagian.forEach(b => kotak.append(el('div', 'rinci', el('span', '', b.nama), el('b', '', format(b.h ? nilai(b.h) : null)))));
+      kotak.append(el('div', 'rinci grup', el('span', '', 'Rata-rata ' + d.jalur), el('span', '', format(d.rata))));
+    });
+    return kotak;
+  }
+  function ringkasan() {
+    const data = rekap(), semua = data.flatMap(d => d.sudah), total = rata(semua.map(nilai));
+    const cincin = el('div', 'cincin', el('div', '', format(total), el('small', 'kecil', 'Skor Total')));
+    cincin.style.background = 'conic-gradient(#4a35d1 ' + (total || 0) / 10 + '%, #e4e1fb 0)';
+    const urut = semua.slice().sort((a, b) => nilai(b) - nilai(a)), atas = urut[0], bawah = urut[urut.length - 1];
+    const analisis = urut.length < 2 ? 'Kerjakan minimal 2 bagian agar analisis muncul.'
+      : nilai(atas) === nilai(bawah) ? 'Nilaimu merata di semua bagian yang sudah dikerjakan.'
+      : 'Terkuat: ' + atas.paket + ' (' + atas.jalur + '). Perlu latihan: ' + bawah.paket + ' (' + bawah.jalur + ').';
+    return [el('div', 'kartu', cincin, el('p', 'kecil', semua.length + ' dari ' + data.reduce((a, d) => a + d.bagian.length, 0) + ' bagian selesai · skor total = rata-rata nilai terakhir'), el('p', '', '💡 ' + analisis)), rincian()];
+  }
+  const simpan = () => { tulis(kunci(), riwayat); tampil(); };
+
+  function halRekap(m) {
+    m.append(el('h2', '', '🏆 Rekap Nilai UTBK & TKA'), ...ringkasan());
+    const tabel = el('table', 'tab');
+    riwayat.forEach((h, i) => {
+      const r = tabel.insertRow();
+      r.insertCell().append(el('b', '', h.jalur + ' · ' + h.paket), el('div', 'kecil', tanggal(h) + ' · ' + h.detail.length + ' soal'));
+      r.insertCell().textContent = format(nilai(h));
+      r.insertCell().append(btn('Detail', 'btn', () => pembahasan([h], tutup)));
+      r.insertCell().append(btn('Hapus', 'btn merah', () => { if (confirm('Hapus nilai ' + h.paket + '?')) { riwayat.splice(i, 1); simpan(); } }));
+    });
+    const panel = el('div', 'kartu', el('h3', '', '🕘 Riwayat Latihan'), riwayat.length ? tabel : el('p', 'kecil', 'Belum ada riwayat.'));
+    if (riwayat.length) panel.append(el('p', '', btn('🗑 Hapus Semua Riwayat', 'btn merah', () => { if (confirm('Hapus semua riwayat nilai? Tindakan ini tidak bisa dibatalkan.')) { riwayat = []; simpan(); } })));
+    m.append(panel);
+  }
+
+  const MATERI = {
+    'Penalaran Umum': 'Jika P maka Q: kalau Q salah, P juga salah. Kalau Q benar, P belum tentu benar. Pada pola bilangan, cek selisih lalu rasio.',
+    'Pengetahuan & Pemahaman Umum': 'Sinonim berarti sama makna, antonim berlawanan. Perhatikan arti kata sesuai kalimatnya.',
+    'Pemahaman Bacaan & Menulis': 'Kalimat efektif tidak boros kata dan subjeknya jelas. Anak kalimat di awal diikuti koma.',
+    'Pengetahuan Kuantitatif': 'Persen = bagian per 100. Jumlah data = rata-rata × banyak data.',
+    'Literasi Bahasa Indonesia': 'Gagasan utama sering ada di awal atau akhir paragraf. Simpulan harus didukung isi teks.',
+    'Literasi Bahasa Inggris': 'Baca pertanyaannya dulu, lalu cari kata kunci. Tebak arti kata dari konteks.',
+    'Penalaran Matematika': 'Ubah cerita menjadi model matematika. Perhatikan satuan dan diskon bertingkat.',
+    'Matematika': 'Gradien = Δy/Δx. Suku ke-n aritmetika = a + (n−1)b. Pythagoras: c² = a² + b².',
+    'Bahasa Indonesia': 'Fakta bisa diuji, opini berupa pendapat. Kata depan "di" dipisah, awalan "di-" disambung.',
+    'Bahasa Inggris': 'First conditional: if + present, will + verb. Passive: be + past participle.'
+  };
+  function materi(m) {
+    m.append(el('h2', '', '📖 Ringkasan Materi'));
+    Object.values(bank).flat().forEach(p => m.append(el('div', 'kartu', el('h3', '', p.nama), el('p', 'kecil', MATERI[p.nama] || 'Materi segera ditambahkan.'))));
+  }
+  function profil(m) {
+    m.append(el('div', 'kartu', el('h2', '', '👤 Profil'), el('p', '', email), el('p', 'kecil', riwayat.length + ' latihan tersimpan'),
+      el('p', '', btn('Keluar', 'btn merah', () => { email = null; riwayat = []; tulis('cugo-sesi', null); halaman = 'beranda'; layarLogin(false); }))));
+  }
+
+  /* ---------- MENGERJAKAN SOAL ---------- */
+  let layer, timer;
+  const acak = a => { for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+  function tutup() { clearInterval(timer); if (layer) layer.remove(); layer = null; document.body.style.overflow = ''; }
+  function layar(judul, kanan) {
+    if (!layer) { layer = el('div', 'q-layer'); document.body.append(layer); document.body.style.overflow = 'hidden'; }
+    layer.textContent = ''; layer.scrollTop = 0;
+    const box = el('div', 'q-box', el('div', 'q-head', el('span', '', judul), kanan)); layer.append(box);
+    return box;
+  }
+  function kerjakan(jalur, paket) {
+    const soal = paket.soal.map(s => ({ ...s, urut: acak(s.o.map((_, i) => i)) }));
+    const jawab = Array(soal.length).fill(null), akhir = Date.now() + paket.menit * 60000, jam = el('span');
+    let no = 0;
+    const detak = () => { const s = Math.max(0, Math.ceil((akhir - Date.now()) / 1000)); jam.textContent = '⏱ ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) selesai(); };
+    function soalKini() {
+      const box = layar(paket.nama, jam), s = soal[no];
+      const c = el('div', 'kartu', el('div', 'kecil', 'Soal ' + (no + 1) + ' dari ' + soal.length), el('div', 'q-text', s.t));
+      s.urut.forEach((asli, i) => c.append(btn('ABCDE'[i] + '. ' + s.o[asli], 'q-opt' + (jawab[no] === asli ? ' on' : ''), () => { jawab[no] = asli; soalKini(); })));
+      box.append(c, el('div', 'baris',
+        btn(no ? '← Sebelumnya' : 'Keluar', 'btn putih', () => { if (no) { no--; soalKini(); } else if (confirm('Keluar dari latihan? Jawaban tidak disimpan.')) tutup(); }),
+        btn(no < soal.length - 1 ? 'Berikutnya →' : 'Selesai', 'btn', () => {
+          if (no < soal.length - 1) { no++; soalKini(); return; }
+          const kosong = jawab.filter(j => j === null).length;
+          if (!kosong || confirm(kosong + ' soal belum dijawab. Selesaikan?')) selesai();
+        })));
+    }
+    function selesai() {
+      clearInterval(timer);
+      const h = { waktu: Date.now(), jalur, paket: paket.nama, menit: paket.menit, detail: soal.map((q, i) => ({ t: q.t, o: q.o, j: q.j, p: q.p, pilih: jawab[i] })) };
+      riwayat.unshift(h); riwayat.splice(50); tulis(kunci(), riwayat); tampil();
+      hasil(h);
+    }
+    timer = setInterval(detak, 500); detak(); soalKini();
+  }
+  function hasil(h) {
+    const box = layar('Hasil Latihan', btn('✕ Tutup', 'btn putih', tutup));
+    box.append(el('div', 'ungu', el('h3', '', '🏆 ' + h.jalur + ' · ' + h.paket), el('div', 'besar', format(nilai(h))), el('div', '', 'dari 1.000 · ' + benar(h) + ' benar dari ' + h.detail.length)),
+      el('p', '', btn('Lihat Pembahasan ›', 'btn', () => pembahasan([h], () => hasil(h)))), el('br'), ...ringkasan());
+  }
+  function pembahasan(daftar, kembali) {
+    const box = layar('Pembahasan', btn('Kembali', 'btn putih', kembali));
+    daftar.forEach(h => {
+      box.append(el('h3', '', h.jalur + ' · ' + h.paket));
+      h.detail.forEach((d, i) => {
+        const ok = d.pilih === d.j;
+        box.append(el('div', 'kartu', el('div', ok ? 'ok' : 'no', (i + 1) + '. ' + (ok ? 'Benar' : 'Salah')), el('div', 'q-text', d.t),
+          el('p', '', 'Jawabanmu: ' + (d.pilih === null ? '(kosong)' : d.o[d.pilih])), el('p', 'ok', 'Kunci: ' + d.o[d.j]), el('p', '', 'Pembahasan: ' + d.p)));
+      });
+    });
+  }
+
+  function masuk() { riwayat = baca(kunci(), []); halaman = 'beranda'; tampil(); }
+  if (email && baca('cugo-akun', {})[email]) masuk(); else layarLogin(false);
+})();
+</script>
+</body>
+</html>
