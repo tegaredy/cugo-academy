@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,21 +7,70 @@
 <meta name="description" content="Cugo Academy - latihan UTBK dan TKA dengan pembahasan.">
 <title>Cugo Academy — Latihan UTBK & TKA</title>
 <style>
+:root{--u:#4a35d1;--tua:#14135a;--muda:#eeebff;--abu:#6f7396;--garis:#e7e5f6;--hijau:#10793f;--merah:#c93c3c}
 :root{--u:#4a35d1;--tua:#14135a;--muda:#eeebff;--abu:#6f7396;--garis:#e7e5f6}
 *{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f7f6ff;color:var(--tua);line-height:1.5}
 body{font-family:system-ui,sans-serif;background:#f7f6ff;color:var(--tua);line-height:1.5}
 button,input{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--garis);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px}
+.logo i{font-style:normal;background:var(--u);color:#fff;border-radius:11px;width:36px;height:36px;display:grid;place-items:center}
+nav{display:flex;gap:4px}
+nav button{border:0;background:none;color:var(--abu);border-radius:12px;padding:8px 14px;font-weight:700;font-size:13px}
 header{background:#fff;border-bottom:1px solid var(--garis);padding:12px 16px;font-weight:900}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fff;border-top:1px solid var(--garis);display:flex;justify-content:space-around;padding:8px 4px}
 nav button{border:0;background:none;color:var(--abu);border-radius:12px;padding:8px 6px;font-size:11px;font-weight:700}
 nav button.on{background:var(--muda);color:var(--u)}
+main{max-width:980px;margin:0 auto;padding:18px 16px 100px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.15;letter-spacing:-1px}h1 em{font-style:normal;color:var(--u)}
+h2{font-size:21px;margin-bottom:10px}h3{font-size:15px;margin-bottom:6px}
 main,.kotak{max-width:680px;margin:0 auto;padding:16px 16px 100px}
 h1{font-size:28px;line-height:1.2}h2{font-size:20px;margin:6px 0 10px}h3{font-size:15px}
 .kecil{font-size:12px;color:var(--abu)}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 28px #3b2fc012}
+.btn{border:0;background:var(--u);color:#fff;border-radius:14px;padding:11px 18px;font-weight:800;font-size:13px}
 .kartu{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:16px;margin-bottom:12px}
 .baris{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .btn{border:0;background:var(--u);color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;font-size:13px}
 .btn.putih{background:#fff;color:var(--u);border:1px solid var(--garis)}
+.btn.merah{background:#fff0f0;color:var(--merah)}
+.baris{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hero{display:flex;align-items:center;gap:12px;background:linear-gradient(115deg,#fff,#e6e1ff);border-radius:22px;padding:24px 20px;margin-bottom:14px}
+.hero>div{flex:1}.hero p{margin:10px 0 16px;color:var(--abu);font-size:14px}.hero .btn{margin:0 6px 8px 0}
+.hero img{width:34%;max-width:260px}
+.angka{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:var(--muda);border-radius:18px;padding:14px;margin-bottom:14px}
+.angka b{display:block;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.menu{text-align:left;background:#fff;border:1px solid var(--garis);border-radius:16px;padding:14px;color:var(--tua)}
+.menu span{font-size:24px;display:block}.menu b{display:block;font-size:13px}
+.ungu{background:linear-gradient(120deg,#3b2fc0,#6a52e8);color:#fff;border-radius:18px;padding:22px;margin-bottom:14px}
+.ungu p{margin:6px 0 14px;font-size:13px}.ungu small{display:block;margin-top:8px}
+ul{list-style:none}li{font-size:13px;padding:4px 0}
+.tab{width:100%;border-collapse:collapse;font-size:12px}.tab td{padding:10px 3px;border-bottom:1px solid var(--garis)}
+.tab .btn{padding:7px 9px;font-size:11px}
+.masuk{max-width:380px;margin:40px auto;padding:0 16px}
+.masuk input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px;margin:5px 0 12px}
+.masuk label{font-size:12px;font-weight:800}.masuk .btn{width:100%;margin-bottom:8px}
+.salah{color:var(--merah);font-size:13px;min-height:20px}
+.q-layer{position:fixed;inset:0;z-index:50;background:#f7f6ff;overflow:auto;padding:18px 16px 50px}
+.q-box{max-width:680px;margin:0 auto}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-weight:800;font-size:14px}
+.q-text{white-space:pre-line;font-size:15px;margin:8px 0 12px}
+.q-opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--garis);border-radius:12px;padding:12px;margin-bottom:9px;color:var(--tua);font-size:14px}
+.q-opt.on{border-color:var(--u);background:var(--muda)}
+.ok{color:var(--hijau);font-weight:800}.no{color:var(--merah);font-weight:800}
+.besar{font-size:42px;font-weight:900;letter-spacing:-1.5px}
+.grup{border-radius:9px;padding:8px 10px;margin-top:10px;font-weight:800;background:var(--muda);color:var(--u)}
+.rinci{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 10px}
+.cincin{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;margin:8px auto}
+.cincin>div{width:108px;height:108px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center;font-weight:900}
+@media(max-width:720px){
+ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--garis);justify-content:space-around;padding:8px 4px}
+ header nav button{padding:8px 6px;font-size:11px}
+ header{backdrop-filter:none}
+}
+ .kartu.baris{flex-wrap:nowrap}.kartu.baris>div{flex:1;min-width:0}.kartu.baris>.btn{flex:none}
 .btn:disabled{opacity:.4}
 input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px;margin:5px 0 12px}
 .salah,.no{color:#c93c3c;font-weight:700}.ok{color:#10793f;font-weight:700}
@@ -36,16 +86,17 @@ input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px
 <script src="soal.js"></script>
 <script>
 (() => {
+  const app = document.getElementById('app');
+  const bank = window.BANK_SOAL;
+  if (!bank) { app.textContent = 'File soal.js tidak ditemukan. Upload soal.js di folder yang sama.'; return; }
   const app = document.getElementById('app'), bank = window.BANK_SOAL;
   if (!bank) { app.textContent = 'File soal.js tidak ditemukan.'; return; }
-
   /* ===== STRUKTUR UJIAN: [nama, jumlah soal, menit] ===== */
   const STRUKTUR = {
     UTBK: [['Penalaran Induktif',10,10],['Penalaran Deduktif',10,10],['Penalaran Kuantitatif',10,10],['Pengetahuan & Pemahaman Umum',20,15],['Pemahaman Bacaan & Menulis',20,25],['Pengetahuan Kuantitatif',20,20],['Literasi Ilmu Pengetahuan',30,42.5],['Literasi Bahasa Inggris',20,20],['Penalaran Matematika',20,42.5]],
     TKA: [['Bahasa Indonesia',30,75],['Bahasa Inggris',30,75],['Matematika',25,75]],
     PILIHAN: ['Matematika Lanjutan','Fisika','Kimia','Biologi','Ekonomi','Sosiologi'].map(n => [n,25,60])
   };
-
   /* ===== SOAL TAMBAHAN. j berupa daftar = pilihan ganda kompleks. tk: mudah/sedang/sulit ===== */
   const S = (t, o, j, p, tk) => ({ t, o, j, p, tk });
   const ambil = (jalur, nama) => (bank[jalur] || []).filter(p => p.nama === nama).flatMap(p => p.soal);
@@ -68,17 +119,30 @@ input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px
   const btn = (teks, cls, fn) => { const b = el('button', cls, teks); b.type = 'button'; b.onclick = fn; return b; };
   const baca = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const tulis = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  const maskot = () => { const i = el('img'); i.alt = 'Maskot Cugo'; i.onerror = () => i.remove(); i.src = 'maskot.png'; return i; };
+  let email = baca('cugo-sesi', null), riwayat = [], halaman = 'beranda';
+  const kunci = () => 'cugo-riwayat:' + email;
   let email = baca('cugo-sesi', null), riwayat = [], pilihan = [], halaman = 'latihan', layer, timer;
 
+  /* ---------- LOGIN (akun disimpan di browser ini) ---------- */
   /* ===== LOGIN (tersimpan di browser ini) ===== */
   const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
   async function acakSandi(sandi, garam) {
     const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(sandi), 'PBKDF2', false, ['deriveBits']);
     return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(garam), iterations: 100000 }, k, 256));
   }
+  function layarLogin(daftarBaru) {
   function login(baru) {
     app.textContent = '';
     const mail = el('input'), sandi = el('input'), info = el('div', 'salah');
+    mail.type = 'email'; mail.required = true; mail.autocomplete = 'email'; mail.id = 'email';
+    sandi.type = 'password'; sandi.required = true; sandi.minLength = 6; sandi.id = 'sandi';
+    sandi.autocomplete = daftarBaru ? 'new-password' : 'current-password';
+    const kirim = el('button', 'btn', daftarBaru ? 'Daftar' : 'Masuk'); kirim.type = 'submit';
+    const form = el('form', 'kartu', el('h2', '', daftarBaru ? 'Buat akun' : 'Masuk'), el('label', '', 'Email'), mail,
+      el('label', '', 'Password (minimal 6 karakter)'), sandi, info, kirim,
+      btn(daftarBaru ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar', 'btn putih', () => layarLogin(!daftarBaru)),
+      el('p', 'kecil', 'Akun tersimpan di browser perangkat ini. Jangan pakai password yang sama dengan akun pentingmu.'));
     mail.type = 'email'; mail.required = true; sandi.type = 'password'; sandi.required = true; sandi.minLength = 6;
     const form = el('form', 'kartu', el('h2', '', baru ? 'Buat akun' : 'Masuk'), 'Email', mail, 'Password (minimal 6 karakter)', sandi, info,
       el('button', 'btn', baru ? 'Daftar' : 'Masuk'), ' ', btn(baru ? 'Sudah punya akun' : 'Buat akun', 'btn putih', () => login(!baru)),
@@ -87,18 +151,37 @@ input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px
       e.preventDefault();
       const m = mail.value.trim().toLowerCase(), akun = baca('cugo-akun', {});
       try {
+        if (daftarBaru) {
+          if (akun[m]) { info.textContent = 'Email sudah terdaftar di perangkat ini.'; return; }
         if (baru) {
           if (akun[m]) { info.textContent = 'Email sudah terdaftar.'; return; }
           const garam = hex(crypto.getRandomValues(new Uint8Array(16)));
           akun[m] = { garam, hash: await acakSandi(sandi.value, garam) };
           if (!tulis('cugo-akun', akun)) { info.textContent = 'Browser menolak menyimpan data.'; return; }
+          const lama = baca('cugo-riwayat', null);
+          if (lama) { tulis('cugo-riwayat:' + m, lama); localStorage.removeItem('cugo-riwayat'); }
+        } else if (!akun[m] || akun[m].hash !== await acakSandi(sandi.value, akun[m].garam)) {
+          info.textContent = 'Email atau password salah.'; return;
+        }
         } else if (!akun[m] || akun[m].hash !== await acakSandi(sandi.value, akun[m].garam)) { info.textContent = 'Email atau password salah.'; return; }
       } catch (err) { info.textContent = 'Login hanya berjalan di alamat https.'; return; }
       email = m; tulis('cugo-sesi', m); masuk();
     };
+    app.append(el('div', 'masuk', el('div', 'logo', el('i', '', 'C'), 'Cugo Academy'), form));
     app.append(el('main', '', el('h1', '', 'Cugo Academy'), form));
   }
 
+  /* ---------- HITUNG NILAI ---------- */
+  const benar = h => h.detail.filter(d => d.pilih === d.j).length;
+  const nilai = h => benar(h) / h.detail.length * 1000;
+  const rata = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const format = n => n === null ? '—' : n.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const tanggal = h => new Date(h.waktu).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  const rekap = () => Object.keys(bank).map(jalur => {
+    const bagian = bank[jalur].map(p => ({ nama: p.nama, h: riwayat.find(r => r.jalur === jalur && r.paket === p.nama) }));
+    const sudah = bagian.filter(b => b.h).map(b => b.h);
+    return { jalur, bagian, sudah, rata: rata(sudah.map(nilai)) };
+  });
   /* ===== SKOR (estimasi). UTBK 200-1000, TKA 200-800 ===== */
   const BOBOT = { mudah: 1, sedang: 2, sulit: 3 };
   const sama = d => Array.isArray(d.j) ? Array.isArray(d.pilih) && d.pilih.length === d.j.length && d.j.every(x => d.pilih.includes(x)) : d.pilih === d.j;
@@ -108,88 +191,50 @@ input{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:12px
   const label = h => angka(nilai(h)) + (h.jalur === 'TKA' ? ' · ' + kategori(nilai(h)) : '');
   const terakhir = p => riwayat.find(h => h.jalur === p.jalur && h.paket === p.nama);
 
+  /* ---------- HALAMAN ---------- */
+  const MENU = [['beranda', '🏠 Beranda'], ['latihan', '📊 Latihan'], ['rekap', '🏆 Rekap Nilai'], ['materi', '📖 Materi'], ['profil', '👤 Profil']];
+  function buka(h) { halaman = h; tampil(); window.scrollTo(0, 0); }
   /* ===== HALAMAN ===== */
   function tampil() {
     app.textContent = '';
+    const nav = el('nav');
+    MENU.forEach(([id, t]) => nav.append(btn(t, id === halaman ? 'on' : '', () => buka(id))));
+    const main = el('main');
+    app.append(el('header', '', el('div', 'logo', el('i', '', 'C'), 'Cugo Academy'), nav, el('span', 'kecil', '🔥 ' + riwayat.length)), main);
+    ({ beranda, latihan, rekap: halRekap, materi, profil })[halaman](main);
     const nav = el('nav'), m = el('main');
     [['latihan','📊 Latihan'],['rekap','🏆 Nilai'],['profil','👤 Profil']].forEach(([id, t]) => nav.append(btn(t, id === halaman ? 'on' : '', () => { halaman = id; tampil(); window.scrollTo(0, 0); })));
     app.append(el('header', '', 'Cugo Academy'), m, nav);
     ({ latihan, rekap, profil })[halaman](m);
   }
+  function beranda(m) {
+    const semua = Object.values(bank).flat();
+    const judul = el('h1', '', 'Latih Diri, Raih Mimpi Bersama ', el('em', '', 'Cugo Academy!'));
+    m.append(el('section', 'hero', el('div', '', judul, el('p', '', 'Platform latihan UTBK & TKA dengan timer, skor, dan pembahasan.'),
+      btn('▶ Mulai Latihan Sekarang', 'btn', () => buka('latihan')), btn('Pelajari Lebih Lanjut', 'btn putih', () => document.getElementById('kenapa').scrollIntoView({ behavior: 'smooth' }))), maskot()));
+    const angka = el('div', 'angka');
+    [[semua.reduce((a, p) => a + p.soal.length, 0), 'Soal'], [semua.length, 'Paket latihan'], [riwayat.length, 'Latihanmu']]
+      .forEach(([n, t]) => angka.append(el('div', '', el('b', '', String(n)), el('span', 'kecil', t))));
+    const grid = el('div', 'grid');
+    [['🎯', 'Tryout UTBK & TKA', 'Latihan bertimer', 'latihan'], ['📖', 'Materi', 'Ringkasan per bagian', 'materi'],
+     ['📊', 'Pembahasan', 'Cek jawabanmu', 'rekap'], ['🏅', 'Analisis Hasil', 'Lihat rekap nilai', 'rekap']].forEach(([i, t, k, h]) => {
+      grid.append(btn('', 'menu', () => buka(h)));
+      grid.lastChild.append(el('span', '', i), el('b', '', t), el('small', 'kecil', k));
+    });
+    const ul = el('ul');
+    ['Soal latihan UTBK & TKA', 'Pembahasan di setiap soal', 'Analisis bagian terkuat dan terlemah', 'Bisa dibuka kapan saja'].forEach(t => ul.append(el('li', '', '✅ ' + t)));
+    const kenapa = el('div', 'kartu', el('h3', '', 'Kenapa Memilih Cugo Academy?'), ul); kenapa.id = 'kenapa';
+    m.append(angka, grid, el('div', 'ungu', el('h2', '', '👑 Ikuti Tryout Sekarang!'), el('p', '', 'Ukur kemampuanmu dan temukan bagian yang perlu dilatih.'), btn('Mulai Tryout ›', 'btn putih', () => buka('latihan'))), kenapa);
   function kartu(p, m) {
     const n = Math.min(p.soal.length, p.target), mulai = btn(n ? 'Mulai' : 'Menyusul', 'btn', () => kerjakan(p));
     mulai.disabled = !n;
     m.append(el('div', 'kartu baris', el('div', '', el('h3', '', p.nama), el('div', 'kecil', n + ' dari ' + p.target + ' soal tersedia · penuh ' + String(p.menit).replace('.', ',') + ' menit')), mulai));
   }
   function latihan(m) {
+    Object.keys(bank).forEach(jalur => {
+      m.append(el('h2', '', 'Latihan ' + jalur));
+      bank[jalur].forEach(p => m.append(el('div', 'kartu baris',
+        el('div', '', el('h3', '', p.nama), el('div', 'kecil', p.soal.length + ' soal · ' + p.menit + ' menit')),
+        btn('Mulai', 'btn', () => kerjakan(jalur, p)))));
     m.append(el('h1', '', 'Latihan UTBK & TKA'));
-    Object.entries({ UTBK: 'UTBK', TKA: 'TKA wajib' }).forEach(([k, t]) => { m.append(el('h2', '', t)); STRUKTUR[k].forEach(s => kartu(paket(k, s), m)); });
-    m.append(el('h2', '', 'TKA pilihan'), el('p', 'kecil', 'Pilih dua mata pelajaran.'));
-    const tombol = el('div', 'kartu');
-    STRUKTUR.PILIHAN.forEach(([n]) => {
-      const on = pilihan.includes(n), b = btn((on ? '✓ ' : '') + n, on ? 'btn' : 'btn putih', () => { pilihan = on ? pilihan.filter(x => x !== n) : [...pilihan, n]; tulis('cugo-pilihan:' + email, pilihan); tampil(); });
-      b.disabled = !on && pilihan.length >= 2; tombol.append(b, ' ');
-    });
-    m.append(tombol);
-    STRUKTUR.PILIHAN.filter(s => pilihan.includes(s[0])).forEach(s => kartu(paket('PILIHAN', s), m));
-  }
-  function rekap(m) {
-    ['UTBK','TKA'].forEach(j => {
-      const daftar = j === 'UTBK' ? STRUKTUR.UTBK : [...STRUKTUR.TKA, ...STRUKTUR.PILIHAN.filter(s => pilihan.includes(s[0]))];
-      const kotak = el('div', 'kartu', el('h2', '', j)), sudah = [];
-      daftar.forEach(s => { const h = terakhir(paket(j, s)); if (h) sudah.push(nilai(h)); kotak.append(el('div', 'baris', el('span', '', s[0]), el('b', '', h ? label(h) : '—'))); });
-      kotak.append(el('p', 'ok', 'Rata-rata: ' + (sudah.length ? angka(sudah.reduce((a, b) => a + b) / sudah.length) : '—')));
-      m.append(kotak);
-    });
-    m.append(el('p', 'kecil', 'Skor adalah estimasi latihan, bukan skor resmi.'), el('h2', '', 'Riwayat'));
-    riwayat.forEach((h, i) => m.append(el('div', 'kartu', el('h3', '', h.jalur + ' · ' + h.paket), el('p', '', label(h)),
-      btn('Pembahasan', 'btn', () => pembahasan(h)), ' ', btn('Hapus', 'btn putih', () => { if (confirm('Hapus nilai ini?')) { riwayat.splice(i, 1); tulis('cugo-riwayat:' + email, riwayat); tampil(); } }))));
-  }
-  function profil(m) {
-    m.append(el('div', 'kartu', el('h2', '', 'Profil'), el('p', '', email), btn('Keluar', 'btn', () => { email = null; tulis('cugo-sesi', null); login(false); })));
-  }
-
-  /* ===== MENGERJAKAN ===== */
-  const acak = a => { for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
-  function tutup() { clearInterval(timer); if (layer) layer.remove(); layer = null; }
-  function layar(...isi) {
-    if (!layer) { layer = el('div', 'lapis'); document.body.append(layer); }
-    layer.textContent = ''; layer.scrollTop = 0; layer.append(el('div', 'kotak', ...isi));
-  }
-  function kerjakan(p) {
-    const soal = acak([...p.soal]).slice(0, p.target).map(s => ({ ...s, urut: acak(s.o.map((_, i) => i)) }));
-    const jawab = soal.map(s => Array.isArray(s.j) ? [] : null), akhir = Date.now() + Math.round(p.menit * 60 * soal.length / p.target) * 1000, jam = el('b');
-    let no = 0;
-    const kosong = () => jawab.filter(j => j === null || j.length === 0).length;
-    const selesai = () => {
-      clearInterval(timer);
-      const h = { waktu: Date.now(), jalur: p.jalur, paket: p.nama, detail: soal.map((q, i) => ({ t: q.t, o: q.o, j: q.j, p: q.p, tk: q.tk, pilih: jawab[i] })) };
-      riwayat.unshift(h); riwayat.splice(50); tulis('cugo-riwayat:' + email, riwayat); tampil();
-      layar(el('div', 'kartu', el('h2', '', p.nama), el('div', 'besar', angka(nilai(h))), el('p', '', (p.jalur === 'TKA' ? kategori(nilai(h)) + ' · ' : '') + h.detail.filter(sama).length + ' benar dari ' + soal.length), el('p', 'kecil', 'Skor estimasi, bukan skor resmi.')),
-        btn('Lihat pembahasan', 'btn', () => pembahasan(h)), ' ', btn('Tutup', 'btn putih', tutup));
-    };
-    const gambar = () => {
-      const s = soal[no], ganda = Array.isArray(s.j), c = el('div', 'kartu', el('div', 'kecil', 'Soal ' + (no + 1) + ' dari ' + soal.length + (ganda ? ' · jawaban bisa lebih dari satu' : '')), el('div', 'teks', s.t));
-      s.urut.forEach((asli, i) => {
-        const on = ganda ? jawab[no].includes(asli) : jawab[no] === asli;
-        c.append(btn((ganda ? (on ? '☑ ' : '☐ ') : 'ABCDE'[i] + '. ') + s.o[asli], 'opsi' + (on ? ' on' : ''), () => { jawab[no] = !ganda ? asli : on ? jawab[no].filter(x => x !== asli) : [...jawab[no], asli]; gambar(); }));
-      });
-      layar(el('div', 'baris', el('b', '', p.nama), jam), c, el('div', 'baris',
-        btn(no ? '← Sebelumnya' : 'Keluar', 'btn putih', () => { if (no) { no--; gambar(); } else if (confirm('Keluar? Jawaban tidak disimpan.')) tutup(); }),
-        btn(no < soal.length - 1 ? 'Berikutnya →' : 'Selesai', 'btn', () => { if (no < soal.length - 1) { no++; gambar(); } else if (!kosong() || confirm(kosong() + ' soal belum dijawab. Selesaikan?')) selesai(); })));
-    };
-    const detak = () => { const d = Math.max(0, Math.ceil((akhir - Date.now()) / 1000)); jam.textContent = '⏱ ' + Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0'); if (!d) selesai(); };
-    gambar(); detak(); timer = setInterval(detak, 500);
-  }
-  function pembahasan(h) {
-    const teks = (d, v) => v === null || v.length === 0 ? '(kosong)' : [].concat(v).map(i => d.o[i]).join('; ');
-    layar(btn('Kembali', 'btn putih', tutup), el('h2', '', h.paket), ...h.detail.map((d, i) => el('div', 'kartu', el('div', sama(d) ? 'ok' : 'no', (i + 1) + '. ' + (sama(d) ? 'Benar' : 'Salah')),
-      el('div', 'teks', d.t), el('p', '', 'Jawabanmu: ' + teks(d, d.pilih)), el('p', 'ok', 'Kunci: ' + teks(d, d.j)), el('p', '', d.p))));
-  }
-
-  function masuk() { riwayat = baca('cugo-riwayat:' + email, []); pilihan = baca('cugo-pilihan:' + email, []); tampil(); }
-  if (email && baca('cugo-akun', {})[email]) masuk(); else login(false);
-})();
-</script>
-</body>
-</html>
+    Object.entries({ UTBK: 'UTBK', TKA: 'TKA wajib' }).forEach(([k, t]) => { m.append(el('h2', '', t)); STRUKTUR[k].forEach(s => kartu(paket(k, 
