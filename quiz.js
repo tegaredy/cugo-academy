@@ -16,6 +16,7 @@
   .q-tengah{text-align:center}
   .q-wrap{overflow-x:auto}
   .q-tabel{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+  .q-tengah .q-tabel{white-space:normal}
   .q-tabel th,.q-tabel td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
   .q-ok{color:var(--green);font-weight:800}.q-no{color:#d24b4b;font-weight:800}`;
   document.head.appendChild(css);
@@ -70,7 +71,7 @@
         waktu: Date.now(), jalur, paket: paket.nama, menit: paket.menit,
         detail: soal.map((q, i) => ({ t: q.t, o: q.o, j: q.j, p: q.p, pilih: jawab[i] }))
       };
-      riwayat.unshift(hasil); riwayat.splice(20);
+      riwayat.unshift(hasil); riwayat.splice(50);
       try { localStorage.setItem(KUNCI, JSON.stringify(riwayat)); } catch (e) {}
       beranda();
       lihatHasil(hasil, () => daftar(jalur));
@@ -97,12 +98,33 @@
   function lihatHasil(h, kembali) {
     const box = layar('Hasil: ' + h.paket, btn('Kembali', 'btn-primary', kembali));
     box.append(kartuSkor(h));
+    const gabungan = kartuTotal(h.jalur);
+    if (gabungan) box.append(gabungan);
     h.detail.forEach((d, i) => {
       const c = el('div', 'q-card'), ok = d.pilih === d.j;
       c.append(el('div', ok ? 'q-ok' : 'q-no', (i + 1) + '. ' + (ok ? 'Benar' : 'Salah')), el('div', 'q-text', d.t),
         el('p', '', 'Jawabanmu: ' + (d.pilih === null ? '(kosong)' : d.o[d.pilih])), el('p', 'q-ok', 'Kunci: ' + d.o[d.j]), el('p', '', 'Pembahasan: ' + d.p));
       box.append(c);
     });
+  }
+
+  // Skor gabungan: nilai TERAKHIR tiap subtes/mapel yang sudah dikerjakan
+  function kartuTotal(jalur) {
+    const semua = bank[jalur];
+    const baris = semua.map(p => ({ nama: p.nama, h: riwayat.find(r => r.jalur === jalur && r.paket === p.nama) }));
+    const sudah = baris.filter(b => b.h);
+    if (!sudah.length) return null;
+    const total = sudah.reduce((a, b) => a + jumlahBenar(b.h) / b.h.detail.length * 1000, 0);
+    const format = n => n.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const c = el('div', 'q-card q-tengah'), tabel = el('table', 'q-tabel');
+    c.append(el('p', '', 'Skor Gabungan ' + jalur), el('div', 'q-skor', format(total / sudah.length)),
+      el('p', 'stat-label', 'rata-rata dari 1000'),
+      el('p', '', 'Total poin: ' + format(total) + ' dari ' + (sudah.length * 1000).toLocaleString('id-ID')),
+      el('p', sudah.length === semua.length ? 'q-ok' : 'stat-label',
+        sudah.length + ' dari ' + semua.length + ' bagian selesai' + (sudah.length === semua.length ? ' ✓' : ' (skor sementara)')));
+    baris.forEach(b => { const r = tabel.insertRow(); r.insertCell().textContent = b.nama; r.insertCell().textContent = b.h ? skor(b.h) : 'Belum'; });
+    c.append(tabel);
+    return c;
   }
 
   // Hasil Terbaru dan Riwayat Latihan di halaman depan
@@ -125,6 +147,7 @@
       baris.insertCell().append(btn('Lihat Detail', 'btn-primary', () => lihatHasil(h, tutup)));
     });
     wrap.append(tabel); panel.append(el('h3', '', '🕘 Riwayat Latihan'), wrap);
+    Object.keys(bank).forEach(j => { const k = kartuTotal(j); if (k) area.append(k); });
     area.append(baru, panel);
     const progres = document.querySelectorAll('.stat-value')[2];
     if (progres) progres.textContent = riwayat.length + ' latihan';
