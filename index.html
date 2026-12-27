@@ -279,7 +279,8 @@ ul{list-style:none}li{font-size:13px;padding:4px 0}
     timer = setInterval(detak, 500); detak(); soalKini();
   }
   function hasil(h) {
-    const box = layar('Hasil Latihan', btn('✕ Tutup', 'btn putih', tutup));
+   window.goatcounter?.count({path: 'latihan-selesai', event: true});
+   const box = layar('Hasil Latihan', btn('✕ Tutup', 'btn putih', tutup));
        box.append(el('div', 'kartu', h.pindah ? '👀 Kamu keluar halaman ' + h.pindah + '× saat latihan.' : '✅ Fokus penuh, tidak keluar halaman!'));
     box.append(el('div', 'ungu', el('h3', '', '🏆 ' + h.jalur + ' · ' + h.paket), el('div', 'besar', format(nilai(h))), el('div', '', 'dari 1.000 · ' + benar(h) + ' benar dari ' + h.detail.length)),
       el('p', '', btn('Lihat Pembahasan ›', 'btn', () => pembahasan([h], () => hasil(h)))), el('br'), ...ringkasan());
