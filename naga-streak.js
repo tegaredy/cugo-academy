@@ -7,8 +7,8 @@ const root = wadah.attachShadow({ mode: "open" });
 root.innerHTML = `<style>
 button{font:bold 15px Arial;border:0;border-radius:14px;padding:13px 18px;cursor:pointer}
 button:active{transform:scale(.95)}
-#buka{position:fixed;right:16px;bottom:16px;z-index:9998;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;font-size:18px;box-shadow:0 8px 25px #7c3aed77;animation:denyut 1.4s infinite}
-#layar{z-index:40;color:#fff;font-family:Arial,sans-serif;position:fixed;inset:0;display:none;place-items:center;background:#0b1026;overflow:auto}
+#buka{position:fixed;right:16px;bottom:16px;z-index:40;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;font-size:18px;box-shadow:0 8px 25px #7c3aed77;animation:denyut 1.4s infinite}
+#layar{z-index:9999;color:#fff;font-family:Arial,sans-serif;position:fixed;inset:0;display:none;place-items:center;background:#0b1026;overflow:auto}
 #layar.aktif{display:grid}
 #layar.kilat{animation:kilat .5s}
 .kartu{--a:#22c55e;--b:#bbf7d0;--c:#15803d;width:min(340px,90vw);text-align:center;position:relative}
@@ -43,10 +43,19 @@ button:active{transform:scale(.95)}
 @keyframes kilat{20%{background:#fff}}
 @keyframes terbang{to{transform:translate(var(--x),var(--y)) scale(0);opacity:.2}}
 @keyframes cincin{to{transform:scale(7);opacity:0}}
+.atas{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid #ffffff22;font-size:17px}
+.kartu{padding:70px 0 20px}
+.tahap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px;margin-top:14px}.tahap div{position:relative;background:#ffffff18;border-radius:12px;padding:8px 2px;border:2px solid var(--a)}
+.tahap svg{width:100%;height:64px}
+.tahap b,.tahap small{display:block}.tahap small{opacity:.75;margin-top:3px;font-size:10px}
+.tahap .kunci{border-color:transparent}
+.tahap .kunci>svg.mini{filter:grayscale(1) brightness(.45)}
+.tahap .gembok{position:absolute;left:50%;top:40px;width:26px;height:26px;margin:-13px}
 </style>
-<button id="buka">Lihat Naga Streak</button>
+
 
 <div id="layar">
+  <div class="atas"><button class="abu" id="tutup">&larr; Kembali</button><b>Streak Naga</b></div>
   <div class="kartu" id="kartu">
     <svg id="naga" viewBox="0 0 200 200" data-level="0" role="img" aria-label="Naga streak">
       <g class="telur">
@@ -78,7 +87,7 @@ button:active{transform:scale(.95)}
     <b>hari beruntun</b>
     <p id="pesan">Ada telur misterius. Selesaikan latihan biar menetas!</p>
     <div class="tombol">
-      <button class="abu" id="tutup">Tutup</button>
+      <div class="tahap" id="tahap"></div>
     </div>
   </div>
 </div>`;
@@ -148,7 +157,26 @@ function muat() {
   streak = masihJalan ? data.streak : 0;
 }
 
+function gambarTahap() {
+  const gembok = '<svg class="gembok" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="4" y="10" width="16" height="12" rx="3" fill="#facc15"/></svg>';
+  el("tahap").innerHTML = "";
+  [[1,"Menetas"],[3,"Sayap"],[7,"Tanduk"],[14,"Raja"]].forEach(([hari, nama], i) => {
+    const terkunci = streak < hari;
+    const kartu = document.createElement("div");
+    if (terkunci) kartu.className = "kunci";
+    const mini = el("naga").cloneNode(true);
+    mini.removeAttribute("id");
+    mini.setAttribute("class", "mini");
+    mini.dataset.level = i + 1;
+    kartu.appendChild(mini);
+    kartu.insertAdjacentHTML("beforeend", (terkunci ? gembok : "") +
+      `<b>${nama}</b><small>${terkunci ? (hari - streak) + " hari lagi" : "Terbuka"}</small>`);
+    el("tahap").appendChild(kartu);
+  });
+}
+
 function tampil(pesan) {
+  gambarTahap();
   el("naga").dataset.level = level();
   el("angka").textContent = streak;
   el("pesan").textContent = pesan || (
@@ -178,11 +206,37 @@ function selesai() {
   if (naik) ulang(el("layar"), "kilat");
 }
 
-el("buka").onclick = () => buka();
 el("tutup").onclick = () => el("layar").classList.remove("aktif");
 el("naga").onclick = () => { gantiWarna(warna + 1); ulang(el("naga"), "lompat"); ledakan(60); };
 
 muat();
 gantiWarna(streak);
+// Ganti ikon api di header dengan ikon naga (header digambar ulang oleh web, jadi dipantau)
+const IKON = '<svg viewBox="0 0 40 40" width="28" height="28"><path fill="#15803d" d="M9 16 1 12l6 11zM31 16l8-4-6 11z"/><path fill="#facc15" d="M11 12 8 2l10 7zM29 12l3-10-10 7z"/><ellipse fill="#22c55e" cx="20" cy="22" rx="15" ry="14"/><ellipse fill="#bbf7d0" cx="20" cy="29" rx="9" ry="5.5"/><g fill="#111827"><ellipse cx="14" cy="20" rx="3" ry="4"/><ellipse cx="26" cy="20" rx="3" ry="4"/></g><g fill="#fff"><circle cx="15" cy="18.5" r="1.3"/><circle cx="27" cy="18.5" r="1.3"/></g></svg>';
+function pasangIkon() {
+  const lama = document.querySelector("header > span.kecil");
+  if (!lama) return;
+  muat();
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Buka streak naga");
+  b.style.cssText = "display:flex;align-items:center;gap:5px;border:0;background:#eeebff;color:#14135a;border-radius:20px;padding:4px 12px 4px 6px;font-weight:800";
+  b.innerHTML = IKON + "<span>" + streak + "</span>";
+  b.onclick = () => buka();
+  lama.replaceWith(b);
+}
+new MutationObserver(pasangIkon).observe(document.body, { childList: true, subtree: true });
+pasangIkon();
+
+// Deteksi otomatis latihan selesai: ada riwayat yang baru saja disimpan
+const simpanAsli = Storage.prototype.setItem;
+Storage.prototype.setItem = function (k, v) {
+  simpanAsli.call(this, k, v);
+  if (String(k).startsWith("cugo-riwayat:")) {
+    let baru = false;
+    try { baru = Date.now() - JSON.parse(v)[0].waktu < 5000; } catch {}
+    if (baru) setTimeout(selesai, 300);
+  }
+};
 window.NagaStreak = { selesai, buka };
 })();
