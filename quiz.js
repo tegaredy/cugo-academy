@@ -92,6 +92,7 @@
       try { localStorage.setItem(KUNCI, JSON.stringify(riwayat)); } catch (e) {}
       beranda();
       halamanHasil(hasil, () => daftar(jalur));
+            if (window.NagaStreak) NagaStreak.selesai();
     }
     timer = setInterval(detak, 500); detak(); tampil();
   }
