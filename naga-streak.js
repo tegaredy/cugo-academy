@@ -8,7 +8,7 @@ root.innerHTML = `<style>
 button{font:bold 15px Arial;border:0;border-radius:14px;padding:13px 18px;cursor:pointer}
 button:active{transform:scale(.95)}
 #buka{position:fixed;right:16px;bottom:16px;z-index:9998;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;font-size:18px;box-shadow:0 8px 25px #7c3aed77;animation:denyut 1.4s infinite}
-#layar{z-index:9999;color:#fff;font-family:Arial,sans-serif;position:fixed;inset:0;display:none;place-items:center;background:#0b1026;overflow:auto}
+#layar{z-index:40;color:#fff;font-family:Arial,sans-serif;position:fixed;inset:0;display:none;place-items:center;background:#0b1026;overflow:auto}
 #layar.aktif{display:grid}
 #layar.kilat{animation:kilat .5s}
 .kartu{--a:#22c55e;--b:#bbf7d0;--c:#15803d;width:min(340px,90vw);text-align:center;position:relative}
